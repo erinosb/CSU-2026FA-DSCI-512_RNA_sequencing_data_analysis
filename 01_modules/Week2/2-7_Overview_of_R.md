@@ -47,4 +47,3 @@ From here, your interactions with swirl will be fully interactive. Go ahead and 
 
 see the swirl website for more [swirl online resources](https://swirlstats.com/).
 
-Continue on to [Data Aquisition](2_6_Data_Aquisition.md)
