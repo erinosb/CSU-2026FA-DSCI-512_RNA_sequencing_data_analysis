@@ -79,7 +79,7 @@ sa
 - Remove any adapter sequence that has snuck into our reads
 - Remove polyA tails or PolyX tracks. PolyA tails won't align to the genome. And PolyX tracks (homopolymer runs) sometimes arise erroneously through the sequencing process.
 
-** Why do we need to remove adapter sequences?**
+**Why do we need to remove adapter sequences?**
 
 <p align="center">
 <img width="70%" alt="adapter removal" src="../../05_images/adapter_removal.jpg">
