@@ -79,6 +79,16 @@ sa
 - Remove any adapter sequence that has snuck into our reads
 - Remove polyA tails or PolyX tracks. PolyA tails won't align to the genome. And PolyX tracks (homopolymer runs) sometimes arise erroneously through the sequencing process.
 
+** Why do we need to remove adapter sequences?**
+
+<p align="center">
+<img width="70%" alt="adapter removal" src="../../05_images/adapter_removal.jpg">
+</p>
+
+<p align="center">
+<img width="70%" alt="index and read sequencing" src="../../05_images/index_and_read_sequencing.png">
+</p>
+
 We can do all of these tasks with the toolkit **fastp**
 
 ----
@@ -258,16 +268,6 @@ fastp -i ../01_input/tester_SRR5832182_1.fastq \
   - **adapters and primers** introduced during library prep
   - **polyA tails**
   - **polyG sequences** - this one is weird. In some Illumina sequencing machines, “G” is denoted by no fluorophore. So these inaccurate polyG reads can accumulate if polymerase fails on a given cluster.
-
-## Adapters can be sequenced on the opposite end of a short insert
-
-<p align="center">
-<img width="70%" alt="adapter removal" src="../../05_images/adapter_removal.jpg">
-</p>
-
-<p align="center">
-<img width="70%" alt="index and read sequencing" src="../../index_and_read_sequencing.png">
-</p>
 
 Concatamers of primers and adapters can also occur.
 
