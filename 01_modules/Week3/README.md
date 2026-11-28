@@ -1,0 +1,6 @@
+# Week 2
+
+  * [Pre-Processing and Quality Control](./3-1_Pre-processing_and_QC.md)
+  * [Automation](./3-2_Automation.md)
+  * [Alignment](./3-3_Alignment.md)
+  * [Tabulation](./3-4_Tabulation.md)
