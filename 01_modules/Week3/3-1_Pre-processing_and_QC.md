@@ -91,7 +91,7 @@ sa
 <img width="70%" alt="index and read sequencing" src="../../05_images/index_and_read_sequencing.png">
 </p>
 
-We can do all of these tasks with the toolkit **fastp**
+We can do all of these tasks with **fastp**
 
 ----
 
