@@ -262,11 +262,11 @@ fastp -i ../01_input/tester_SRR5832182_1.fastq \
 ## Adapters can be sequenced on the opposite end of a short insert
 
 <p align="center">
-<img width="700" alt="adapter removal" src="https://github.com/jesshill/CSU-2025FA-DSCI-512-001_RNA-Sequencing_Data_Analysis/blob/main/Images/adapter_removal.jpg">
+<img width="70%" alt="adapter removal" src="../../05_images/adapter_removal.jpg">
 </p>
 
 <p align="center">
-<img width="700" alt="index and read sequencing" src="https://github.com/jesshill/CSU-2025FA-DSCI-512-001_RNA-Sequencing_Data_Analysis/blob/main/Images/index_and_read_sequencing.png">
+<img width="70%" alt="index and read sequencing" src="../../index_and_read_sequencing.png">
 </p>
 
 Concatamers of primers and adapters can also occur.
@@ -274,6 +274,7 @@ Concatamers of primers and adapters can also occur.
 ## Adapters can be sequenced on the opposite end of a short insert
 
 <details>
+  <summary>Additional content on using loops</summary>
 
 ## Running fastp a second time with looping
 
