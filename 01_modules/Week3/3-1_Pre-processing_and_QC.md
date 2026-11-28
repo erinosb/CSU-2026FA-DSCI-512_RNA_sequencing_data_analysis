@@ -85,6 +85,8 @@ sa
 <img width="70%" alt="adapter removal" src="../../05_images/adapter_removal.jpg">
 </p>
 
+**What it looks like on the flow cell:**
+
 <p align="center">
 <img width="70%" alt="index and read sequencing" src="../../05_images/index_and_read_sequencing.png">
 </p>
