@@ -55,7 +55,7 @@ $ conda activate 2026dsci
 $ cd /scratch/alpine/<youreID@colostate.edu>/DSCI512   # move to your directory
 ```
 
-Check that your aliases are working:
+**Check that your aliases are working:**
 
 ```bash
 scheck
@@ -72,7 +72,7 @@ sa
  <img width="70%" alt="our full pipeline for RNA-seq" src="../../05_images/our_pipeline_long.png">
 </p>
 
-Today, we want to do several things in one step. We want to...
+**Today, we want to do several things in one step. We want to...**
 
 - Assess the overall quality of the data we have obtained
 - Remove low Phred-scoring reads
@@ -81,18 +81,24 @@ Today, we want to do several things in one step. We want to...
 
 We can do all of these tasks with the toolkit **fastp**
 
+----
+
 ## Helpful fastp references
 
 - [fastp github repository](https://github.com/OpenGene/fastp)
 - [fastp publication](https://academic.oup.com/bioinformatics/article/34/17/i884/5093234?login=true)
 
-```
-$ fastp
+---
+
+
+
+```bash
+fastp
 ```
 
 To play around with fastp, let's make some small **testfiles** that we can use to test out how it works. The files we have obtained have 20 million lines in them. Let's make some small tester files to use instead. These will have 100,000 lines each and we can make them using the head command like so:
 
-```
+```bash
 # First, navigate to the location where you copied and pasted the .fastq files for our demonstration project...
 
 $ cd PROJ01_GomezOrte
@@ -118,8 +124,8 @@ Go ahead and start your script by
 #SBATCH --nodes=1
 #SBATCH --ntasks=2
 #SBATCH --time=00:15:00
-#SBATCH --partition=atesting
-#SBATCH --qos=testing
+#SBATCH --partition=apcu
+#SBATCH --qos=cpu-testing
 #SBATCH --output=log-preprocess-%j.out
  
  
