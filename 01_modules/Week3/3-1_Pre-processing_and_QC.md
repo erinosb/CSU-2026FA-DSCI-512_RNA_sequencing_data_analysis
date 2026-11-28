@@ -90,10 +90,10 @@ We can do all of these tasks with the toolkit **fastp**
 
 ---
 
-
+:hammer_and_wrench: **Exercise** Test that fastp is working:
 
 ```bash
-fastp
+$ fastp
 ```
 
 To play around with fastp, let's make some small **testfiles** that we can use to test out how it works. The files we have obtained have 20 million lines in them. Let's make some small tester files to use instead. These will have 100,000 lines each and we can make them using the head command like so:
@@ -128,7 +128,6 @@ Go ahead and start your script by
 #SBATCH --qos=cpu-testing
 #SBATCH --output=log-preprocess-%j.out
  
- 
 # Execute fastp
 fastp
 ```
@@ -143,10 +142,7 @@ $ ls # makes ure you can see your script
 $ sbatch preProcess_fastp.sbatch
 ```
 
-- You should see the instructions for fastp printed to the log file.
-- This is a best practice! Always start your codes by testing that they are executable with the most basic instance of a command.
-
-Next, let's write a fastp command
+:hammer_and_wrench: **Exercise** Next, let's write a fastp command
 
 - Let's send one set of our tester .fastq files through fastp.
 - We will write out the full command line in the script.
@@ -187,7 +183,7 @@ By default, fastp tries to discern the adapter and primer sequences based on ove
 | ----------- | ----------------- | ----------- |
 | --adapter_fasta | <path to a fasta file> | a fasta file containing a the adapter sequences | 
 
-**!!! Exercise:** Go ahead and try to write a line of fastp code using the table above to help you.
+:hammer_and_wrench: **Exercise** Go ahead and try to write a line of fastp code using the table above to help you.
 
 - Execute your code using `sbatch preProcess_fastp.sbatch`
 - Check for your output in the output directory
@@ -203,30 +199,29 @@ By default, fastp tries to discern the adapter and primer sequences based on ove
 #SBATCH --nodes=1
 #SBATCH --ntasks=2
 #SBATCH --time=00:15:00
-#SBATCH --partition=atesting
-#SBATCH --qos=testing
+#SBATCH --partition=apcu
+#SBATCH --qos=cpu-testing
 #SBATCH --output=log-preprocess-%j.out
- 
  
 # Execute fastp
 fastp -i ../01_input/tester_SRR5832182_1.fastq -I ../01_input/tester_SRR5832182_2.fastq -o ../03_output/tester_EG01_trim_1.fastq -O ../03_output/tester_EG01_trim_2.fastq -h ../03_output/test_EG01_report.html -j ../03_output/test_EG01_report.json --detect_adapter_for_pe --thread 2 -gxp
 ```
 
-**Hot tip!** You can wrap your long line of code into multiple lines that are interpretted as one line by the shell using `\`.
+> [!TIP]
+> You can wrap your long line of code into multiple lines that are interpretted as one line by the shell using `\`.
 
 - This doesn't always work for all browsers.
 - You need to make sure that you don't have any white space after the `\`.
 
-```
+```bash
 #!/usr/bin/env bash
  
 #SBATCH --nodes=1
 #SBATCH --ntasks=2
 #SBATCH --time=00:15:00
-#SBATCH --partition=atesting
-#SBATCH --qos=testing
+#SBATCH --partition=apcu
+#SBATCH --qos=cpu-testing
 #SBATCH --output=log-preprocess-%j.out
- 
  
 # Execute fastp
 fastp -i ../01_input/tester_SRR5832182_1.fastq \
@@ -242,8 +237,19 @@ fastp -i ../01_input/tester_SRR5832182_1.fastq \
 
 </details>
 
+:hammer_and_wrench: **Exercise** Explore your results
 
-### Let's review our goals
+- Within the terminal, navigate to `~/PROJ01_GomezOrte/03_output`
+- Explore the output
+- Using the file navigator panel, navigate to the same output directory.
+- **Right-click on the .html file** and download it to your local computer.
+- Open the .html file to explore it.
+
+*Note: All these metrics look spectacular in these samples. It appears that the adapters were removed previous to the authors uploading them (as noted in the fastp output). I don't typically do this. I submit my sequences to the repositories unprocessed.*
+
+----
+
+## Let's review our goals
 
 - Our goal was to **filter out low-quality reads**
 - Our goal was to **assess the quality** of the reads before & after filtering
@@ -253,13 +259,11 @@ fastp -i ../01_input/tester_SRR5832182_1.fastq \
   - **polyA tails**
   - **polyG sequences** - this one is weird. In some Illumina sequencing machines, “G” is denoted by no fluorophore. So these inaccurate polyG reads can accumulate if polymerase fails on a given cluster.
 
-### Adapters can be sequenced on the opposite end of a short insert
+## Adapters can be sequenced on the opposite end of a short insert
 
 <p align="center">
 <img width="700" alt="adapter removal" src="https://github.com/jesshill/CSU-2025FA-DSCI-512-001_RNA-Sequencing_Data_Analysis/blob/main/Images/adapter_removal.jpg">
 </p>
-
-
 
 <p align="center">
 <img width="700" alt="index and read sequencing" src="https://github.com/jesshill/CSU-2025FA-DSCI-512-001_RNA-Sequencing_Data_Analysis/blob/main/Images/index_and_read_sequencing.png">
@@ -267,17 +271,9 @@ fastp -i ../01_input/tester_SRR5832182_1.fastq \
 
 Concatamers of primers and adapters can also occur.
 
-### Adapters can be sequenced on the opposite end of a short insert
+## Adapters can be sequenced on the opposite end of a short insert
 
-**!!! Exercise:** Explore your results
-
-- Within the terminal, navigate to `~/PROJ01_GomezOrte/03_output`
-- Explore the output
-- Using the file navigator panel, navigate to the same output directory.
-- **Right-click on the .html file** and download it to your local computer.
-- Open the .html file to explore it.
-
-*Note: All these metrics look spectacular in these samples. It appears that the adapters were removed previous to the authors uploading them (as noted in the fastp output). I don't typically do this. I submit my sequences to the repositories unprocessed.*
+<details>
 
 ## Running fastp a second time with looping
 
@@ -333,4 +329,6 @@ done
   - [Bash guide for beginners (but is more advanced)](https://tldp.org/LDP/Bash-Beginners-Guide/html/chap_09.html)
 - Note that this script will run a little bit different than our first by recycling the SRR ID in the output file.
 
-Continue on to [Automation](../Week_3/3_1_Automation.md)
+</details>
+
+Continue on to [Automation](./3-2_Automation.md)
