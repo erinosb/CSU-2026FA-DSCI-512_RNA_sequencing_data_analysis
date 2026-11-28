@@ -1,18 +1,76 @@
+<p align="center">
+<img width="90%" alt="icons" src="../../05_images/headers_pipes.jpg">
+</p>
+
+# Thursday, November 19, 2026
+
+  * Pre-Processing and Quality Control
+  * Automation - learning the pipeline
+  * Alignment 
+
+------
+
+# Learning Objectives for Today
+
+  * Learn the goals of pre-processing and quality control and know that we are usign `fastp` for this task
+  * Gain practice writing out a pre-processing command line step "long-hand"
+  * Learn about automation and how it benefits us with greater efficiency, reproducibility, and accuracy
+
+----
+
 # Pre-Processing & Quality Control with fastp
 
-Let's go ahead and log into [ALPINE through OnDemand](https://ondemand.rc.colorado.edu) if you're not already logged in.
+Let's go ahead and log into [ALPINE through OnDemand](https://ondemand.rc.colorado.edu)
 
-Then go ahead and activate our conda environment.
+Today, we will practice using the **JupyterLab** portal on ALPINE.
 
-### Once there:
+:hammer_and_wrench: **Exercise**
 
-```
-$ acompile --time=2:00:00
+  * Click on **Interactive Apps** -> **Jupyter Sessions**
+  * Ensure you are on Anaconda Version **2020.11**
+  * Make sure **Use JupyterLab instead of Jupyter Notebook?** is clicked yes
+  * For the rest of the configurations, use the default settings.
+  * Press *LAUNCH**
+
+**Next,**
+
+  * When you see the :eye: **Connect to Jupyter**, click on it to launch
+
+**Navigating in JupyterLab:**
+
+  * Navigate to your scratch directory: **File** -> **Open from Path**
+  * Enter in your `/scratch/alpine/<yournamehere@colostate.edu>
+
+**Opening a terminal in JupyterLab:**
+
+  * In the **Launcher** (+ icon) (launches at start up)
+  * Go to the bottom, In Other, click on **Terminal**
+
+**Launch our conda environment**
+
+```bash
 $ module load anaconda
 $ conda env list
-$ conda activate 2025dsci
+$ conda activate 2026dsci
 $ cd /scratch/alpine/<youreID@colostate.edu>/DSCI512   # move to your directory
 ```
+
+Check that your aliases are working:
+
+```bash
+scheck
+sa
+```
+
+  * If the aliases are not working, ` $ source ~/.bashrc`
+
+-----
+
+**Let's review our RNA-seq Data Analysis Roadmap (long version):**
+
+<p align="center">
+ <img width="70%" alt="our full pipeline for RNA-seq" src="../../05_images/our_pipeline_long.png">
+</p>
 
 Today, we want to do several things in one step. We want to...
 
@@ -23,7 +81,7 @@ Today, we want to do several things in one step. We want to...
 
 We can do all of these tasks with the toolkit **fastp**
 
-### Helpful fastp references
+## Helpful fastp references
 
 - [fastp github repository](https://github.com/OpenGene/fastp)
 - [fastp publication](https://academic.oup.com/bioinformatics/article/34/17/i884/5093234?login=true)
