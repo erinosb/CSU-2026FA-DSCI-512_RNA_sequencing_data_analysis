@@ -18,13 +18,13 @@ Let's explore the steps to follow: [Instructions](https://github.com/erinosb/RNA
 
 Luckily, we have done many of these steps:
 
-  1. --Set up a directory structure-- DONE
-  2. --Ensure you have fastq files in your 01_input folder-- DONE
-  3. --Create a metadata file-- DONE
-  4. --Gather the genome files you'll need-- DONE
-     - --Download your genome (.fasta files)-- DONE
-     - --Build an index out of your genome (.ht2 files)-- DONE
-     - --Download (or obtain) an annotation file (.gtf or .gff)-- DONE
+  1. ~~Set up a directory structure~~ DONE
+  2. ~~Ensure you have fastq files in your 01_input folder~~ DONE
+  3. ~~Create a metadata file~~ DONE
+  4. ~~Gather the genome files you'll need~~ DONE
+     - ~~Download your genome (.fasta files)~~ DONE
+     - ~~Build an index out of your genome (.ht2 files)~~ DONE
+     - ~~Download (or obtain) an annotation file (.gtf or .gff)~~ DONE
   5. Modify the execute script
   6. Modify the analyzer script
      - Point it to the genome, index, .gtf, input folder, and .fastq files
