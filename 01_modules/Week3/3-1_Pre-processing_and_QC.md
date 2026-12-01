@@ -2,7 +2,7 @@
 <img width="90%" alt="icons" src="../../05_images/headers_build.png">
 </p>
 
-# Thursday, November 19, 2026
+# Thursday, December 1, 2026
 
   * Announcements - Exam
   * Announcements - CURC shut down
