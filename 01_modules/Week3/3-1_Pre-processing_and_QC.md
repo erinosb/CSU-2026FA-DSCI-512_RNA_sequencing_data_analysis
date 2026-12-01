@@ -147,13 +147,22 @@ head -n 100000 SRR5832182_1.fastq > tester_SRR5832182_1.fastq
 head -n 100000 SRR5832182_2.fastq > tester_SRR5832182_2.fastq
 ```
 
-Next, let's go ahead and start a script file within the script directory where we can play around with writing some fastp code:
+Next, let's go ahead and start a script called `touch preProcess_fastp.sbatch` where we can practice writing fastp code
 
-- Within the onDemand Dashboard, navigate to `/scratch/alpine/eID@colostate.edu/`
-- Navigate to the `~/DSCI512/PROJ01_GomezOrte/02_scripts` directory you created
-- Click on `+New File`
-- Type in the filename `preProcess_fastp.sbatch`
-- Notice your new file. To open it, click on the three vertical dots to the right of the file name and select `Edit`
+```bash
+touch preProcess_fastp.sbatch
+```
+
+- Within the onDemand Dashboard, navigate to `/scratch/alpine/<eID@colostate.edu>`
+- Navigate to the `~/DSCI512/test_fastp` directory you created
+- Click on `preProcess_fastp.sbatch` to open
+
+> [!TIP]
+> Try arranging your JupyterLab windows like so: 
+
+<p align="center">
+<img width="70%" alt="index and read sequencing" src="../../05_images/jupyter4.png">
+</p>
 
 Go ahead and start your script by
 
