@@ -4,6 +4,7 @@
 
 # Thursday, December 1, 2026
 
+  * Log into JupyterLab
   * Announcements - Exam
   * Announcements - CURC shut down
   * Quiz
