@@ -236,7 +236,7 @@ By default, fastp tries to discern the adapter and primer sequences based on ove
 - Check for your output in the output directory
 
 <details>
-  <summary>Click to see the answer</summary>
+  <summary>**Click to see the answer**</summary>
 
 ---
 
