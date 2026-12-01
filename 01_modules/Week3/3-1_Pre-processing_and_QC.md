@@ -4,6 +4,9 @@
 
 # Thursday, November 19, 2026
 
+  * Announcements - Exam
+  * Announcements - CURC shut down
+  * Quiz
   * Pre-Processing and Quality Control
   * Automation - learning the pipeline
   * Alignment 
