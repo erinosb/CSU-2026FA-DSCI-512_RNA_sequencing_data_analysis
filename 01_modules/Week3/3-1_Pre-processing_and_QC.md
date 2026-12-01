@@ -176,7 +176,7 @@ Go ahead and start your script:
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --time=00:15:00
-#SBATCH --partition=apcu
+#SBATCH --partition=acpu
 #SBATCH --qos=cpu-testing
 #SBATCH --output=log-preprocess-%j.out
  
@@ -263,7 +263,7 @@ By default, fastp tries to discern the adapter and primer sequences based on ove
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --time=00:15:00
-#SBATCH --partition=apcu
+#SBATCH --partition=acpu
 #SBATCH --qos=cpu-testing
 #SBATCH --output=log-preprocess-%j.out
  
@@ -283,7 +283,7 @@ fastp -i tester_SRR5832182_1.fastq -I tester_SRR5832182_2.fastq -o tester_EG01_t
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --time=00:15:00
-#SBATCH --partition=apcu
+#SBATCH --partition=acpu
 #SBATCH --qos=cpu-testing
 #SBATCH --output=log-preprocess-%j.out
  
