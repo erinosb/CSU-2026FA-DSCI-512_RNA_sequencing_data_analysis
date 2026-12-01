@@ -180,7 +180,7 @@ Go ahead and start your script:
 fastp
 ```
 
-- Save the with `<CMND> + S` or `<CTRL> + S`
+- Save the script with `<CMND> + S` or `<CTRL> + S`
 - Return to the terminal. Make sure you are in `test_fastp`
 - Run it!
 
@@ -188,6 +188,13 @@ fastp
 $ ls # makes ure you can see your script
 $ sbatch preProcess_fastp.sbatch
 ```
+
+Check what happened. 
+
+  - Read the log file
+
+> [!TIP]
+> Delete the logfile to start fresh
 
 :hammer_and_wrench: **Exercise** Next, let's write a fastp command
 
@@ -205,12 +212,12 @@ The usage we will use today is:
 
 | Option name | Information after | Description |
 | ----------- | ----------------- | ----------- |
-| -i | ../01_input/tester_SRR5832182_1.fastq | input file for one side of paired-end reads | 
-| -I | ../01_input/tester_SRR5832182_2.fastq | input file for the other side of the paired end read | 
-| -o | ../03_output/test_EG01_trim_1.fastq | trimmed output file #1 |
-| -O | ../03_output/test_EG01_trim_2.fastq | trimmed output file #2 | 
-| -h | ../03_output/test_EG01_report.html	| create a report |
-| -j | ../03_output/test_EG01_report.json | create another report |
+| -i | tester_SRR5832182_1.fastq | input file for one side of paired-end reads | 
+| -I | tester_SRR5832182_2.fastq | input file for the other side of the paired end read | 
+| -o | test_EG01_trim_1.fastq | trimmed output file #1 |
+| -O | test_EG01_trim_2.fastq | trimmed output file #2 | 
+| -h | test_EG01_report.html	| create a report |
+| -j | test_EG01_report.json | create another report |
 | --detect_adapter_for_pe |  | to switch the adapter removal into paired-end mode |
 | --thread | 2 | Number of cores to use (parallel processing) |
 | -g |  | this will remove poly-G sequences |
@@ -253,7 +260,7 @@ By default, fastp tries to discern the adapter and primer sequences based on ove
 #SBATCH --output=log-preprocess-%j.out
  
 # Execute fastp
-fastp -i ../01_input/tester_SRR5832182_1.fastq -I ../01_input/tester_SRR5832182_2.fastq -o ../03_output/tester_EG01_trim_1.fastq -O ../03_output/tester_EG01_trim_2.fastq -h ../03_output/test_EG01_report.html -j ../03_output/test_EG01_report.json --detect_adapter_for_pe --thread 2 -gxp
+fastp -i tester_SRR5832182_1.fastq -I tester_SRR5832182_2.fastq -o tester_EG01_trim_1.fastq -O tester_EG01_trim_2.fastq -h test_EG01_report.html -j test_EG01_report.json --detect_adapter_for_pe --thread 2 -gxp
 ```
 
 > [!TIP]
@@ -273,12 +280,12 @@ fastp -i ../01_input/tester_SRR5832182_1.fastq -I ../01_input/tester_SRR5832182_
 #SBATCH --output=log-preprocess-%j.out
  
 # Execute fastp
-fastp -i ../01_input/tester_SRR5832182_1.fastq \
--I ../01_input/tester_SRR5832182_2.fastq \
--o ../03_output/tester_EG01_trim_1.fastq \
--O ../03_output/tester_EG01_trim_2.fastq \
--h ../03_output/test_EG01_report.html \
--j ../03_output/test_EG01_report.json \
+fastp -i tester_SRR5832182_1.fastq \
+-I tester_SRR5832182_2.fastq \
+-o tester_EG01_trim_1.fastq \
+-O tester_EG01_trim_2.fastq \
+-h test_EG01_report.html \
+-j test_EG01_report.json \
 --detect_adapter_for_pe --thread $SLURM_NTASKS -gxp
 ```
 
