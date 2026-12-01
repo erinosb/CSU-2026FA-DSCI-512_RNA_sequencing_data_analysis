@@ -61,10 +61,10 @@ Today, we will practice using the **JupyterLab** portal on ALPINE.
 **Launch our conda environment**
 
 ```bash
-$ module load anaconda
-$ conda env list
-$ conda activate 2026dsci
-$ cd /scratch/alpine/<youreID@colostate.edu>/DSCI512   # move to your directory
+module load anaconda
+conda env list
+conda activate 2026dsci
+cd /scratch/alpine/<youreID@colostate.edu>/DSCI512   # move to your directory
 ```
 
 **Check that your aliases are working:**
@@ -84,7 +84,9 @@ sa
  <img width="70%" alt="our full pipeline for RNA-seq" src="../../05_images/our_pipeline_long.png">
 </p>
 
-**Today, we want to do several things in one step. We want to...**
+**Let's focus on the fastp step**
+
+fastp lets us doseveral things at once:
 
 - Assess the overall quality of the data we have obtained
 - Remove low Phred-scoring reads
@@ -117,19 +119,32 @@ We can do all of these tasks with **fastp**
 :hammer_and_wrench: **Exercise** Test that fastp is working:
 
 ```bash
-$ fastp
+fastp
+```
+
+:hammer_and_wrench: **Exercise**
+
+Navigate to the course directory and start a new directory to explore fastp
+
+```bash
+cd DSCI512
+mkdir test_fastp
+cd test_fastp
+```
+
+Next copy and paste one set of .fastq files from `~/DSCI512/PROJ01_GomezOrte/01_input` into the `test_fastp` subdirectory
+
+```bash
+cp ../PROJ01_GomezOrte/01_input/SRR5832182_1.fastq .
+cp ../PROJ01_GomezOrte/01_input/SRR5832182_2.fastq .
+pwd # make sure you are in your input directory
 ```
 
 To play around with fastp, let's make some small **testfiles** that we can use to test out how it works. The files we have obtained have 20 million lines in them. Let's make some small tester files to use instead. These will have 100,000 lines each and we can make them using the head command like so:
 
 ```bash
-# First, navigate to the location where you copied and pasted the .fastq files for our demonstration project...
-
-$ cd PROJ01_GomezOrte
-$ cd 01_input
-$ pwd # make sure you are in your input directory
-$ head -n 100000 SRR5832182_1.fastq > tester_SRR5832182_1.fastq
-$ head -n 100000 SRR5832182_2.fastq > tester_SRR5832182_2.fastq
+head -n 100000 SRR5832182_1.fastq > tester_SRR5832182_1.fastq
+head -n 100000 SRR5832182_2.fastq > tester_SRR5832182_2.fastq
 ```
 
 Next, let's go ahead and start a script file within the script directory where we can play around with writing some fastp code:
