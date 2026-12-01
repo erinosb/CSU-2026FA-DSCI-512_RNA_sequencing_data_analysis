@@ -240,7 +240,11 @@ By default, fastp tries to discern the adapter and primer sequences based on ove
 :hammer_and_wrench: **Exercise** Go ahead and try to write a line of fastp code using the table above to help you.
 
 - Execute your code using `sbatch preProcess_fastp.sbatch`
-- Check for your output in the output directory
+- Monitor the run with...
+  - `scheck`
+  - `more <logfile>`
+  - `ls`
+- Check for your output and log files
 
 **ANSWER**
 
@@ -273,7 +277,7 @@ fastp -i tester_SRR5832182_1.fastq -I tester_SRR5832182_2.fastq -o tester_EG01_t
 #!/usr/bin/env bash
  
 #SBATCH --nodes=1
-#SBATCH --ntasks=2
+#SBATCH --ntasks=1
 #SBATCH --time=00:15:00
 #SBATCH --partition=apcu
 #SBATCH --qos=cpu-testing
@@ -295,11 +299,11 @@ fastp -i tester_SRR5832182_1.fastq \
 
 :hammer_and_wrench: **Exercise** Explore your results
 
-- Within the terminal, navigate to `~/PROJ01_GomezOrte/03_output`
 - Explore the output
 - Using the file navigator panel, navigate to the same output directory.
 - **Right-click on the .html file** and download it to your local computer.
 - Open the .html file to explore it.
+- Look at the .json file
 
 *Note: All these metrics look spectacular in these samples. It appears that the adapters were removed previous to the authors uploading them (as noted in the fastp output). I don't typically do this. I submit my sequences to the repositories unprocessed.*
 
