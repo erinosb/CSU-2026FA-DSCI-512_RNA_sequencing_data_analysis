@@ -24,7 +24,7 @@
 
 # Pre-Processing & Quality Control with fastp
 
-Let's go ahead and log into [ALPINE through OnDemand](https://ondemand.rc.colorado.edu)
+Let's go ahead and log into [ALPINE through OnDemand](https://ondemand-rmacc.rc.colorado.edu/)
 
 Today, we will practice using the **JupyterLab** portal on ALPINE.
 
