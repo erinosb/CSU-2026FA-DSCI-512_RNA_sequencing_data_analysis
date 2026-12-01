@@ -5,7 +5,7 @@
 # Introduction to Alignment 
 
 <p align="center">
-<img width="80%" alt="course pipeline" src="../../05_images/our_pipeline_long.png">
+<img width="70%" alt="course pipeline" src="../../05_images/our_pipeline_long.png">
 </p>
 
 - We are at the **align reads** to the **reference genome** step.
@@ -210,4 +210,4 @@ hisat2 \
 
 </details>
 
-Continue on to [Building Indexes](3_4_Building_Indexes.md)
+Continue on to [Building Indexes](3-4_Tabulation.md)
