@@ -164,13 +164,13 @@ touch preProcess_fastp.sbatch
 <img width="70%" alt="index and read sequencing" src="../../05_images/jupyter4.png">
 </p>
 
-Go ahead and start your script by
+Go ahead and start your script:
 
-```
+```bash
 #!/usr/bin/env bash
  
 #SBATCH --nodes=1
-#SBATCH --ntasks=2
+#SBATCH --ntasks=1
 #SBATCH --time=00:15:00
 #SBATCH --partition=apcu
 #SBATCH --qos=cpu-testing
@@ -180,12 +180,11 @@ Go ahead and start your script by
 fastp
 ```
 
-- Save the code by clicking on the SAVE button.
-- Return to the command line, make sure you are in the proper directory (~/DSCI512/PROJ01_GomezOrte/02_scripts)
+- Save the with `<CMND> + S` or `<CTRL> + S`
+- Return to the terminal. Make sure you are in `test_fastp`
 - Run it!
 
-```
-$ pwd # make sure you're in 02_scripts
+```bash
 $ ls # makes ure you can see your script
 $ sbatch preProcess_fastp.sbatch
 ```
@@ -245,7 +244,7 @@ By default, fastp tries to discern the adapter and primer sequences based on ove
 #!/usr/bin/env bash
  
 #SBATCH --nodes=1
-#SBATCH --ntasks=2
+#SBATCH --ntasks=1
 #SBATCH --time=00:15:00
 #SBATCH --partition=apcu
 #SBATCH --qos=cpu-testing
