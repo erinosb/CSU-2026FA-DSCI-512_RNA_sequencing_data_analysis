@@ -1,3 +1,7 @@
+<p align="center">
+<img width="90%" alt="icons" src="../../05_images/headers_pipes.jpg">
+</p>
+
 # Automation
 
 We will use the pipeline [RNAsqueak](https://github.com/erinosb/RNAsqueak) to automate our RNA-seq data analysis. It includes quality control, alignment, tabulation, and format conversion for paired-end, short read RNA-seq projects and is processed as an array job (meaning samples will be run/processed in parallel, which makes it much faster). 

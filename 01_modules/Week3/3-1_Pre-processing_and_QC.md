@@ -1,5 +1,5 @@
 <p align="center">
-<img width="90%" alt="icons" src="../../05_images/headers_pipes.jpg">
+<img width="90%" alt="icons" src="../../05_images/headers_build.png">
 </p>
 
 # Thursday, November 19, 2026
@@ -32,9 +32,17 @@ Today, we will practice using the **JupyterLab** portal on ALPINE.
   * For the rest of the configurations, use the default settings.
   * Press *LAUNCH**
 
+<p align="center">
+<img width="50%" alt="icons" src="../../05_images/jupyter1.png">
+</p>
+
 **Next,**
 
   * When you see the :eye: **Connect to Jupyter**, click on it to launch
+
+<p align="center">
+<img width="50%" alt="icons" src="../../05_images/jupyter2.png">
+</p>
 
 **Navigating in JupyterLab:**
 
