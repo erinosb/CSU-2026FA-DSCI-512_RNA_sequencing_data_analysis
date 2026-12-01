@@ -25,10 +25,10 @@
 
 [Week3](Week3)
 
-  * [Pre-Processing and Quality Control](./3-1_Pre-processing_and_QC.md)
-  * [Automation](./3-2_Automation.md)
-  * [Alignment](./3-3_Alignment.md)
-  * [Tabulation](./3-4_Tabulation.md)
+  * [Pre-Processing and Quality Control](Week3/3-1_Pre-processing_and_QC.md)
+  * [Automation](Week3/3-2_Automation.md)
+  * [Alignment](Week3/3-3_Alignment.md)
+  * [Tabulation](Week3/3-4_Tabulation.md)
   * [Bonus - RNAsqueak](https://github.com/erinosb/RNAsqueak)
   * [Bonus - old Single-end pipeline](https://github.com/erinosb/DSCI512_RNAseq_singleend)
 
