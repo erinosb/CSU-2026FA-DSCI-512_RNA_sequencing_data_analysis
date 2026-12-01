@@ -30,7 +30,7 @@ Today, we will practice using the **JupyterLab** portal on ALPINE.
   * Ensure you are on Anaconda Version **2020.11**
   * Make sure **Use JupyterLab instead of Jupyter Notebook?** is clicked yes
   * For the rest of the configurations, use the default settings.
-  * Press *LAUNCH**
+  * Press **LAUNCH**
 
 <p align="center">
 <img width="50%" alt="jupyter lab screenshot" src="../../05_images/jupyter1.png">
@@ -47,12 +47,16 @@ Today, we will practice using the **JupyterLab** portal on ALPINE.
 **Navigating in JupyterLab:**
 
   * Navigate to your scratch directory: **File** -> **Open from Path**
-  * Enter in your `/scratch/alpine/<yournamehere@colostate.edu>
+  * Enter in your `/scratch/alpine/<yournamehere@colostate.edu>`
 
 **Opening a terminal in JupyterLab:**
 
   * In the **Launcher** (+ icon) (launches at start up)
   * Go to the bottom, In Other, click on **Terminal**
+
+<p align="center">
+<img width="40%" alt="jupyter lab screenshot" src="../../05_images/jupyter3.png">
+</p>
 
 **Launch our conda environment**
 
