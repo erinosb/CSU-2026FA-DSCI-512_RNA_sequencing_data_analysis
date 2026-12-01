@@ -223,7 +223,7 @@ The usage we will use today is:
 | -h | test_EG01_report.html	| create a report |
 | -j | test_EG01_report.json | create another report |
 | --detect_adapter_for_pe |  | to switch the adapter removal into paired-end mode |
-| --thread | 2 | Number of cores to use (parallel processing) |
+| --thread | 1 | Number of cores to use (parallel processing) |
 | -g |  | this will remove poly-G sequences |
 | -x |  | this will remove poly-X sequences |
 | -p |  | this will perform over-represented sequence analysis |
@@ -268,7 +268,7 @@ By default, fastp tries to discern the adapter and primer sequences based on ove
 #SBATCH --output=log-preprocess-%j.out
  
 # Execute fastp
-fastp -i tester_SRR5832182_1.fastq -I tester_SRR5832182_2.fastq -o tester_EG01_trim_1.fastq -O tester_EG01_trim_2.fastq -h test_EG01_report.html -j test_EG01_report.json --detect_adapter_for_pe --thread 2 -gxp
+fastp -i tester_SRR5832182_1.fastq -I tester_SRR5832182_2.fastq -o tester_EG01_trim_1.fastq -O tester_EG01_trim_2.fastq -h test_EG01_report.html -j test_EG01_report.json --detect_adapter_for_pe --thread 1 -gxp
 ```
 
 > [!TIP]
