@@ -5,7 +5,7 @@
 # Introduction to Alignment 
 
 <p align="center">
-<img width="700" alt="course pipeline" src="https://github.com/jesshill/CSU-2025FA-DSCI-512-001_RNA-Sequencing_Data_Analysis/blob/main/Images/course_pipeline.jpg">
+<img width="80%" alt="course pipeline" src="../../05_images/our_pipeline_long.png">
 </p>
 
 - We are at the **align reads** to the **reference genome** step.
