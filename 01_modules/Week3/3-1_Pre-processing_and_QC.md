@@ -235,8 +235,10 @@ By default, fastp tries to discern the adapter and primer sequences based on ove
 - Execute your code using `sbatch preProcess_fastp.sbatch`
 - Check for your output in the output directory
 
+**ANSWER**
+
 <details>
-  <summary>**Click to see the answer**</summary>
+  <summary>Click to see the answer</summary>
 
 ---
 
