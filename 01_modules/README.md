@@ -29,8 +29,8 @@
   * [Automation](./3-2_Automation.md)
   * [Alignment](./3-3_Alignment.md)
   * [Tabulation](./3-4_Tabulation.md)
-  * [Bonus - RNAsquak]()
-  * 
+  * [Bonus - RNAsqueak](https://github.com/erinosb/RNAsqueak)
+  * [Bonus - old Single-end pipeline](https://github.com/erinosb/DSCI512_RNAseq_singleend)
 
 [Week4](Week4)
 
