@@ -12,6 +12,8 @@ We will use the pipeline [RNAsqueak](https://github.com/erinosb/RNAsqueak) to au
 
 :hammer_and_wrench: **Exercise:** Follow the detailed instructions for installation of RNAsqueak here: [Installation](https://github.com/erinosb/RNAsqueak#installation)
 
+----
+
 ## RNAsqueak - Execution
 
 Let's explore the steps to follow: [Instructions](https://github.com/erinosb/RNAsqueak#instructions---how-to-modify--run-this-pipeline)
@@ -39,6 +41,9 @@ Work through the description of each task here:
   * [Modify the execute script](https://github.com/erinosb/RNAsqueak#5-modify-the-execute-script)
   * [Modify the analyzer script](https://github.com/erinosb/RNAsqueak#6-modify-the-analyzer-script)
   * [Run the scripts](https://github.com/erinosb/RNAsqueak#7-run-the-scripts)
+
+## Explanation - how it works
+
 
 
 Continue on to [Alignment](3_3_Alignment.md)

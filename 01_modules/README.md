@@ -9,7 +9,7 @@
   * [Installing Software 1 - Modules](Week1/1-5_Installing_software_modules.md)
   * [Installint Software 2 - Conda](Week1/1-6_Installing_software_conda.md)
   * [RNA-seq Best Practices](Week1/1-7_261112_RNAseqBestPractices.pdf)
-  * [Week 1 - Bonus videos](Week1/1-8_Week1_Bonus.md)
+  * [Bonus - Week 1 videos](Week1/1-8_Week1_Bonus.md)
 
 [Week2](Week2)
 
@@ -20,13 +20,17 @@
   * [The Pipeline](Week2/2-5_Pipeline.md)
   * [Building Indexes](Week2/2-6_Building_Indexes.md)
   * [Overview of R](Week2/2-7_Overview_of_R.md)
+  * [Bonus - GFF to GTF](2-8_bonus_gff_to_gtf.md)
+  * [Bonus - Software Requirements](../../04_resources/Software_requirements.md)
 
 [Week3](Week3)
 
-  * Automation 1
-  * Automation 2
-  * Alignment
-  * Building Indices
+  * [Pre-Processing and Quality Control](./3-1_Pre-processing_and_QC.md)
+  * [Automation](./3-2_Automation.md)
+  * [Alignment](./3-3_Alignment.md)
+  * [Tabulation](./3-4_Tabulation.md)
+  * [Bonus - RNAsquak]()
+  * 
 
 [Week4](Week4)
 
