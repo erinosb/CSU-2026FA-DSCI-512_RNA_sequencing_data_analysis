@@ -1,4 +1,4 @@
-# Week 2
+# Week 3
 
   * [Pre-Processing and Quality Control](./3-1_Pre-processing_and_QC.md)
   * [Automation](./3-2_Automation.md)
