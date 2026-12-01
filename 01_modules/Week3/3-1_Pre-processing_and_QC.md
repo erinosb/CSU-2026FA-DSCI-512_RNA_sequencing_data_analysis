@@ -33,7 +33,7 @@ Today, we will practice using the **JupyterLab** portal on ALPINE.
   * Press *LAUNCH**
 
 <p align="center">
-<img width="50%" alt="icons" src="../../05_images/jupyter1.png">
+<img width="50%" alt="jupyter lab screenshot" src="../../05_images/jupyter1.png">
 </p>
 
 **Next,**
@@ -41,7 +41,7 @@ Today, we will practice using the **JupyterLab** portal on ALPINE.
   * When you see the :eye: **Connect to Jupyter**, click on it to launch
 
 <p align="center">
-<img width="50%" alt="icons" src="../../05_images/jupyter2.png">
+<img width="60%" alt="jupyter lab screenshot" src="../../05_images/jupyter2.png">
 </p>
 
 **Navigating in JupyterLab:**
