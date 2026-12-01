@@ -1,3 +1,7 @@
+<p align="center">
+<img width="90%" alt="icons" src="../../05_images/headers_arrows.png">
+</p>
+
 # Introduction to Alignment 
 
 <p align="center">
@@ -8,6 +12,8 @@
 - Also called **mapping**, this step takes all the high-quality reads that were output from **fastp** and searches for their place of origin within the reference genome.
 - We expect that for mRNA-seq these regions should be heavily enriched for **exon** sequences.
 - For this reason, RNA-seq aligners need to take into account the fact that many reads may span **exon-exon junctions** where introns were spliced out.
+
+----
 
 ## Aligners
 
@@ -28,6 +34,8 @@ Here are some examples of aligners you may encounter:
 
 All of these aligners should be available to install on ALPINE using conda... [bioconda](https://bioconda.github.io/index.html).
 
+----
+
 ## We will use HISAT2
 
 - Reference manual:
@@ -37,8 +45,11 @@ All of these aligners should be available to install on ALPINE using conda... [b
   - [Origional 2016 HISAT publication](https://www.nature.com/articles/nprot.2016.095)
   - [HISAT: a fast spliced aligner with low memory requirements](https://www.nature.com/articles/nmeth.3317)
   - [The latest 2019 HISAT2 publication](https://www.nature.com/articles/s41587-019-0201-4)
- 
-### About HISAT2
+
+
+----
+
+## About HISAT2
 
 - **HISAT2** stands for **Hierarchical Indexing for Spliced Alignment of Transcripts**
 - The HISAT2's alignment strategy:
@@ -50,10 +61,10 @@ All of these aligners should be available to install on ALPINE using conda... [b
   - HISAT2 is flexible enough to allow for SNP mismatches. This is important for sequencing human individuals who vary in their genomes at millions of single-nucleotide loci.
 
 <p align="center">
-<img width="700" alt="hisat2" src="https://github.com/jesshill/CSU-2025FA-DSCI-512-001_RNA-Sequencing_Data_Analysis/blob/main/Images/hisat2.png">
+<img width="80%" alt="hisat2" src="../../05_images/hisat2.png">
 </p>
 
-### HISAT2 alignment strategy 
+## HISAT2 alignment strategy 
 
 - Figure from Kim et al., 2015. HISAT: a fast spliced aligner with low memory requirements. Nature Methods. 12, p357–360.
 - First: M reads are mapped first. Completely aligned to a given exon. All unmapped reads are reserved.
@@ -63,19 +74,22 @@ All of these aligners should be available to install on ALPINE using conda... [b
 ## How do we use HISAT2? 
 
 1. Install software (done)
-2. Prepare the genome
+2. Prepare the genome (done)
     - Download genome information (.fasta)
     - Build indexes – this is like writing the index to a book
-3. Run HISAT2
+3. Run HISAT2 (with RNAsqueak)
     - Input: FASTQ files (two for each read if you’re doing paired-end)
     - Input: Genome indexes (created above)
 4. Get HISAT2 output
     - Output: .bam files – alignment files
     - Output: Log files
 
-Other genome files that are useful to download when you download the .fasta files:
-- Chromosome length files (.txt)
-- Annotation files (.gtf, .gff)
+Let's explore the part of the RNAsqueak code that executes hisat2:
+
+<p align="center">
+<img width="80%" alt="code hisat2" src="../../05_images/hisat2_RNAsqueak.png">
+</p>
+
 
 ## Bonus Content...
 
