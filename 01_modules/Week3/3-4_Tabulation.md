@@ -1,3 +1,7 @@
+<p align="center">
+<img width="90%" alt="icons" src="../../05_images/headers_tab.png">
+</p>
+
 # Tabulation Using featureCounts
 
 Let's log into alpine and make sure we have the following!
