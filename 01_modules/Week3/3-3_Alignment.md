@@ -2,6 +2,29 @@
 <img width="90%" alt="icons" src="../../05_images/headers_arrows.png">
 </p>
 
+----
+
+# Thursday, December 3, 2026
+
+  * CURC Maintenance warning
+  * Code Club - Tomorrow (Friday), 9am - 10am. This room
+  * Go back to automation and make sure everyone has all the files
+
+
+----
+
+# Take the survey:
+
+[RNAsqueak survey](https://forms.gle/rn3muNeh2zugXtW76)
+
+
+<p align="center">
+<img width="40%" alt="icons" src="../../05_images/QR_RNAsqueakSurvey.png">
+</p>
+
+
+----
+
 # Introduction to Alignment 
 
 <p align="center">
