@@ -18,52 +18,53 @@ ALPINE maintenance days are on **Wednesdays!**
 
 ----
 
-## 1. Follow the instructions to Clean Up the Project
+## Follow the instructions to Clean Up the Project
 
-[Erni's Github repo for RNAseq_PE_array](https://github.com/erinosb/2024_RNAseq_PE_array)
+[RNAsqueak](https://github.com/erinosb/RNAsqueak)
 
 Copied from there:
+## 9. Clean up the project
 
-7. Clean up the project: A script is included to automate the process of compressing files and deleting temp files. This is located in the same directory you cloned from github. To use this script:
+I included a script that automates the process of compressing files and deleting temp files. This is located in the same directory you cloned from github. This script runs like so...
 
-- Make sure the cleanup script cleanup_RNAseq.sh is copied into the 02_scripts directory.
-- Modify the “Modify this Section” part of the clean script.
-- Modify the execute_RNAseq_pipeline.sbatch script to: 1) comment out the bash line that runs the RNAseq_analyzer script, 2) remove the # from the bash line that runs the cleanup script, and 3) add the metadata path
-- It should look like this:
+<p align="center">
+<img width="85%" alt="RNAsqueak roadmap" src="images/RNAsqueak_cleanup.png">
+</p>
 
-```
+ - Modify the “Modify this Section” part of of `cleanup_RNAsqueak.sh`
+ - Optional: Toggle on the line to compress .fastq files (Lines 71 & 76) of `cleanup_RNAsqueak.sh`
+ - Modify the execute_pipeline.sbatch script to 1) comment out the line that runs the RNAseq_analyzer script, 2) remove the commenting from the line that runs the cleanup script, and 3) add the metadata path to ~Line26
+ - It should now look like this:
+   
+```bash
 ######################################################
 ## Execute the RNA-seq_pipeline to run the pipeline ##
 ######################################################
- 
+
 # Execute this script to analyze samples in your metadata file
-#bash analyze_RNAseq.sh $SLURM_NTASKS $line 
- 
- 
+#bash analyze_RNAsqueak.sh $SLURM_NTASKS $line 
+
+
 #############################
 # Optional Clean Up Script  #
 #############################
- 
+
 ## Execute the cleanup script to zip .fastq files and delete extra files
-bash cleanup_RNAseq.sh $line
-```
-
-- Again, run with:
+bash cleanup_RNAsqueak.sh $line 
 
 ```
-$ sbatch --account=csu99_alpine1 --array=0-17 execute_RNAseq_pipeline.sbatch 
+
+Again, run with:
+
+```
+$ sbatch --array=0-17 execute_pipeline.sbatch
 ```
 
-## 2. create a tarball out of the whole project
+----
 
-Before we do this, lets gzip our .fastq files in our `01_input` directory! 
+## Create a tarball out of the whole project
 
-WARNING: this will take a minute
-```
-$ gzip *.fastq
-```
-
-Ok, once this is done, now we can compress your PROJ01_GomezOrte directory into a single file...
+We can compress your PROJ01_GomezOrte directory into a single file...
 
 **Usage**
 
@@ -82,19 +83,19 @@ tar -zcvf <compressed-file-name> <path/to/directory/you/want/to/compress>
 
 Compress using the following examples to guide you:
 
-```
-$ pwd
-~/your/path/DSCI512
-$ ls
-PROJ01_GomezOrte  PROJ02_ce11_indexBuild  PROJ03_myPorcineProject
-$ tar -zcvf PROJ01.tar.gz PROJ01_GomezOrte
-$ tar -zcvf PROJ02.tar.gz PROJ02_ce11IndexBuild
-$ tar -zcvf PROJ03.tar.gz PROJ03_myPorcineProject
-$ ls 
-PROJ01_GomezOrte  PROJ01.tar.gz  PROJ02_ce11_indexBuild PROJ02.tar.gz PROJ03_myPorcineProject  PROJ03.tar.gz
+```bash
+pwd        # make sure you are in DSCI512
+ls         # make sure you can see PROJ01_GomezOrte
+tar -zcvf PROJ01_GomezOrte.tgz PROJ01_GomezOrte
 ```
 
-## 3. Use rsync to download your tarball to a local computer
+## Download your tarball to a local computer
+
+**Option 1**
+
+Right click to download
+
+**Option 2: rsync**
 
 You can just download with right-click download. However, if download is disrupted, you'll need to start again.
 
@@ -107,8 +108,8 @@ Basically:
 
 `rsync` code will look something like this...
 
-```
-$ rsync -auvz -e 'ssh -p 22' jesshill\@colostate.edu@login.rc.colorado.edu:/scratch/alpine/jesshill@colostate.edu/DSCI512/PROJ01.tar.gz .
+```bash
+$ rsync -auvz -e 'ssh -p 22' erinnish\@colostate.edu@login.rc.colorado.edu:/scratch/alpine/jesshill@colostate.edu/DSCI512/PROJ01_GomezOrte.tgz .
 ```
 
 **!!!** To use it, don't forget to replace my eID with yours!
@@ -305,21 +306,3 @@ citation()
 - Acknowledge this class if you use any adapted scripts in publications. Just include the class in the Acknowledgments or reference the github repository in Materials & Methods.
 - Feel free to use all materials in this class freely. Feel free to adapt and change any materials as it suits your needs. Just acknowledge the class and relevant githubs somewhere.
 
-## Recommended additional trainings
-
-**Best Practices**
-- [Best Practices for Scientific Computing](https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1001745)
-- [A Quick Guide to Organizing Computational Biology Projects](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000424)
-- [Gene name errors are widespread in the scientific literature](https://pmc.ncbi.nlm.nih.gov/articles/PMC4994289/)
-
-**Clustering**
-- [Stats Lab Dublin Hierarchical Clustering (1 of 5 videos)](https://www.youtube.com/watch?v=3cub1laiFeU)
-
-**RNA-seq resources**
-- [Kasper Hansen's Statistics for Genomics youtube video](https://www.youtube.com/watch?v=C8RNvWu7pAw&t=2366s)
-- [DESeq2 Vignette](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html)
-- [Simon Anders CSHL Lecture of DESeq2](https://github.com/jesshill/CSU-2025FA-DSCI-512-001_RNA-Sequencing_Data_Analysis/blob/main/Data/DESeq2-Anders.pdf)
-
-**R programming** 
-- [Base R Cheatsheet](https://iqss.github.io/dss-workshops/R/Rintro/base-r-cheat-sheet.pdf)
-- [An introduction to R, by R Core Team](https://cran.r-project.org/doc/manuals/r-release/R-intro.pdf)
