@@ -131,7 +131,7 @@ OPTIONS:
 **RNAsqueak featureCounts call**
 
 <p align="center">
-<img width="30%" alt="download" src="../../05_images/featureCounts_RNAsqueak.png">
+<img width="60%" alt="download" src="../../05_images/featureCounts_RNAsqueak.png">
 </p>
 
 **Questions:** 
@@ -203,7 +203,7 @@ bash merge_counts_files.sh
 - Download the merged file to your local computer...
 
 <p align="center">
-<img width="60%" alt="download" src="../../05_images/download_counts.png">
+<img width="40%" alt="download" src="../../05_images/download_counts.png">
 </p>
 
 - Download your metadata file to your local computer, too. 
