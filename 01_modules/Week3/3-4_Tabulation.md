@@ -56,7 +56,7 @@ $ ls
 **Course Pipeline**
 
 <p align="center">
-<img width="80%" alt="course pipeline" src="../../05_images/our_pipeline_long.png">
+<img width="70%" alt="course pipeline" src="../../05_images/our_pipeline_long.png">
 </p>
 
 The next step in our pipeline is to **tabulate the number of reads that map to each gene using featureCounts**.
