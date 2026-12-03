@@ -28,7 +28,7 @@ Copied from there:
 I included a script that automates the process of compressing files and deleting temp files. This is located in the same directory you cloned from github. This script runs like so...
 
 <p align="center">
-<img width="85%" alt="RNAsqueak roadmap" src="images/RNAsqueak_cleanup.png">
+<img width="85%" alt="RNAsqueak cleanup" src="../../05_images/RNAsqueak_cleanup.png">
 </p>
 
  - Modify the “Modify this Section” part of of `cleanup_RNAsqueak.sh`
