@@ -208,4 +208,4 @@ bash merge_counts_files.sh
 
 - Download your metadata file to your local computer, too. 
 
-Continue on to [DESeq2](4_2_Differential_Expression_Analysis.md)
+Continue on to [Project Clean Up](3-5_Clean_Up.md)

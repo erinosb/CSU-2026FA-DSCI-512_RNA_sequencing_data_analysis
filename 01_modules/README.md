@@ -29,6 +29,7 @@
   * [Automation](Week3/3-2_Automation.md)
   * [Alignment](Week3/3-3_Alignment.md)
   * [Tabulation](Week3/3-4_Tabulation.md)
+  * [Project Clean Up](Week3/3-5_Clean_Up.md)
   * [Bonus - RNAsqueak](https://github.com/erinosb/RNAsqueak)
   * [Bonus - old Single-end pipeline](https://github.com/erinosb/DSCI512_RNAseq_singleend)
 
