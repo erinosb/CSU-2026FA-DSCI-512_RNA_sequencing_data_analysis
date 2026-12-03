@@ -131,7 +131,7 @@ OPTIONS:
 **RNAsqueak featureCounts call**
 
 <p align="center">
-<img width="60%" alt="download" src="../../05_images/featureCounts_RNAsqueak.png">
+<img width="40%" alt="download" src="../../05_images/featureCounts_RNAsqueak.png">
 </p>
 
 **Questions:** 
