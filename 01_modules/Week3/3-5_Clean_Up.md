@@ -33,6 +33,10 @@ I included a script that automates the process of compressing files and deleting
 
  - Modify the “Modify this Section” part of of `cleanup_RNAsqueak.sh`
  - Optional: Toggle on the line to compress .fastq files (Lines 71 & 76) of `cleanup_RNAsqueak.sh`
+
+> [!WARNING]
+> There is a bug in Line76 that needs to be fixed. Add a `/`s
+
  - Modify the execute_pipeline.sbatch script to 1) comment out the line that runs the RNAseq_analyzer script, 2) remove the commenting from the line that runs the cleanup script, and 3) add the metadata path to ~Line26
  - It should now look like this:
    
@@ -89,6 +93,8 @@ ls         # make sure you can see PROJ01_GomezOrte
 tar -zcvf PROJ01_GomezOrte.tgz PROJ01_GomezOrte
 ```
 
+---
+
 ## Download your tarball to a local computer
 
 **Option 1**
@@ -97,7 +103,7 @@ Right click to download
 
 **Option 2: rsync**
 
-You can just download with right-click download. However, if download is disrupted, you'll need to start again.
+However, if download is disrupted, you'll need to start again.
 
 `rsync` can pick up downloads if they are disrupted. Saves you time. You can build your own sync script and do your syncs periodically and automatically.
 
@@ -109,18 +115,22 @@ Basically:
 `rsync` code will look something like this...
 
 ```bash
-$ rsync -auvz -e 'ssh -p 22' erinnish\@colostate.edu@login.rc.colorado.edu:/scratch/alpine/jesshill@colostate.edu/DSCI512/PROJ01_GomezOrte.tgz .
+rsync -auvz -e 'ssh -p 22' <eIDhere>\@colostate.edu@login.rc.colorado.edu:/scratch/alpine/<eIDhere>@colostate.edu/DSCI512/PROJ01_GomezOrte.tgz .
 ```
 
-**!!!** To use it, don't forget to replace my eID with yours!
+> [!TIP] 
+> To use it, don't forget to replace <eIDhere> with yours!
 
-**!!!** Don't forget the final period
+> [!TIP]
+> Don't forget the final period
 
-**!!!** When prompted for the password, don't forget to type: password,push
+> [!TIP]
+> When prompted for the password, don't forget to type: password,push
 
-- As in: your password, then a comma, then the word push. No spaces. You'll have to say accept on your DUO app on your phone for it to continue
+For example: your password, then a comma, then the word push. No spaces. You'll have to say accept on your DUO app on your phone for it to continue
 
-**!!!** Common pitfall: Be aware that directory and directory/ with a trailing slash will have different behaviors in rsync. directory will move the whole directory. directory/ with the trailing slash will move only the contents of directory.
+> [!WARNING]
+> Be aware that directory and directory/ with a trailing slash will have different behaviors in rsync. directory will move the whole directory. directory/ with the trailing slash will move only the contents of directory.
 
 <details>
   <summary>For more details and tips on writing a sync script, as well as other data transfer methods</summary>
