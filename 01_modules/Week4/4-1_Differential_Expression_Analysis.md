@@ -60,8 +60,10 @@ Move these files to `DSCI512_DESeq2`
 - Your merged counts.txt file:
   - `2026-<mo>-<da>_merged_counts.txt`
 
-NOTE: if you DON'T have your own counts file, you can “borrow” an old one from [here](../../03_data/)
+> [!NOTE]
+> if you DON'T have your own counts file, you can “borrow” an old one from the data directory
 
+- Click [here](../../03_data/)
 - To download, navigate to the desired file
 - Hover over the down arrow on the right. It should say **Download raw file**
 - Download the file to your `DSCI512_DESeq2` folder
