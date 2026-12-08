@@ -12,7 +12,7 @@
 - Know the **five steps** of what DESeq2 does.
 - Understand that DESeq2 does not use a Poisson distribution to model the spread of the data. Instead it uses a **negative binomial distribution** because RNA-seq data naturally is **overdispersed**.
 - Understand why **multiple testing correction** is required and that the **Benjamini-Hochberg Correction** is the type that is used by DESeq2.
-- Know how to read and interpret three types of plots. 
+- Know how to read and interpret these plots: 
   - [Distance matrix plot](https://en.wikipedia.org/wiki/Distance_matrix)
   - [PCA Plot](https://en.wikipedia.org/wiki/Principal_component_analysis)
   - [MA-plot](https://en.wikipedia.org/wiki/MA_plot)
