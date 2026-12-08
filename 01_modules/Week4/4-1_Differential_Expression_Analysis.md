@@ -82,11 +82,42 @@ explore the files you have acquired.
 
 ## Tips and Tricks
 
+- You may need to change your working directory. There is information on this in the DESeq2 document
+- You will need to "hack" parts of this code to work on your Exam Project. Please make sure you re-label plots axes
+- The following 3 sections are particularly important to get right when hacking your code:
 
+**DESeq2 Experimental Design**
 
-## Extra stuff 
+<p align="center">
+<img width="70%" alt="icons" src="../../05_images/DESeq2_screenshot1.png">
+</p>
 
-**knitr and beautiful output**
+**Factor Levels**
+
+The order of the factor levels will determine which comparisons are performed. You may need to play around with this
+
+<p align="center">
+<img width="70%" alt="icons" src="../../05_images/DESeq2_screenshot2.png">
+</p>
+
+**Results**
+
+Specify the contrast you want to compare. You may need to ensure that the factor levels were set properly for the comparison you want. You may need to experiment. 
+
+<p align="center">
+<img width="70%" alt="icons" src="../../05_images/DESeq2_screenshot3.png">
+</p>
+
+## Knitr
+
+Press the **Knit** icon (yarn and needles) in the top of the script window to create an output .html file.
+
+<p align="center">
+<img width="70%" alt="icons" src="../../05_images/DESeq2_screenshot4.png">
+</p>
+
+An example of this file is located here [html_output_example](../../03_data/261207_DESQ2_GomezOrte.html). Download as raw and double click to open it in a **Chrome** browser.
+
 
 You can create beautiful documents with R that are self-contained reports of your analysis.
 
