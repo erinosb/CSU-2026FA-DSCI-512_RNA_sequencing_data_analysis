@@ -1,0 +1,792 @@
+---
+title: "DESeq2 analysis comparing C. elegans transcriptomes raised on different diets and temperatures (Gomez Orte et al.)"
+output: html_document
+date: "2026-12-08"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE,     # Hide R code in the output
+  warning = FALSE,  # Suppress warnings
+  message = FALSE   # Suppress package startup and informational messages
+)
+
+#
+```
+
+Date: December
+
+Author: <yournamehere>
+
+Script: RNA seq data analysis
+
+Project: To analyze RNA-seq in a project that compares C. elegans strains grown on different bacterial diets and at different temperatures
+
+Developed with the following versions:
+
+- R (4.6.2)
+- Platform: aarch64-apple-darwin23
+- Running under: macOS Tahoe 26.5.2
+- DESeq2 (1.52.0)
+- corrplot (0.95)
+- RColorBrewer (1.1-3)
+- pheatmap (1.0.13)
+- apeglm (1.34.0)
+- tidyerse (2.0.0)
+
+
+helpful DESeq2 info: [DESeq2 Vignette](https://www.bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html)
+
+Data reference: Gómez-Orte E, Cornes E, Zheleva A, Sáenz-Narciso B, de Toro M, Iñiguez M, López R, San-Juan JF, Ezcurra B, Sacristán B, Sánchez-Blanco A, Cerón J, Cabello J. [Effect of the diet type and temperature on the C. elegans transcriptome](https://www.oncotarget.com/article/23563/text/). Oncotarget. 2017 Dec 21;9(11):9556-9571. doi: 10.18632/oncotarget.23563. PMID: 29515753; PMCID: PMC5839384.
+
+# Installation Steps
+
+Note - perform these once and then comment out this section
+
+```{r}
+# Installation instructions for our analysis script 
+
+if (!require("BiocManager", quietly = TRUE))
+        install.packages("BiocManager")
+BiocManager::install
+
+
+if (!requireNamespace("BiocManager", quietly = TRUE))
+        install.packages("BiocManager")
+BiocManager::install("DESeq2")
+
+## Install 'apeglm'
+## This helps you do some advanced modeling
+BiocManager::install("apeglm")
+
+## Install corrplot:
+## This helps draw a nice correlation matrix
+install.packages("corrplot")
+
+## Install pretty heatmap - pheatmap: https://cran.r-project.org/web/packages/pheatmap/index.html
+## This package and one called complexHeatmap are my favorites for plotting heatmaps
+install.packages("pheatmap")
+
+## Install RColorBrewer: https://cran.r-project.org/web/packages/RColorBrewer/index.html
+## You want pretty colors, right?!
+install.packages("RColorBrewer")
+
+## Install Tidyverse: https://www.tidyverse.org/ 
+## Nothing will make your life better than Tidyverse! You'll feel more organized 
+install.packages("tidyverse")
+
+## Install knitr to create output reports
+install.packages(c("knitr", "rmarkdown"))
+
+```
+
+# Loading libraries
+
+Do this every time
+
+```{r}
+# Do this every time.
+# Load packages:
+library(DESeq2)
+library(corrplot)
+library(RColorBrewer)
+library(pheatmap)
+library(apeglm)
+library(tidyverse) # causes some minor conflicts, but you can install this later for creating plots
+```
+
+# Version
+
+```{r}
+# check versions of software currently being utilized
+sessionInfo()
+```
+
+# Import data
+
+import the counts data but first check where you are: get working directory
+
+```{r}
+
+# Check where you are working
+getwd()
+
+# If you are not in the directory where your scripts and input files are located, use the FILES section to the right to navigate to the proper directory. 
+
+  # You may need to click on the ... area to the far right
+  # You will then click More
+  # You will then click "Set As Working Directory"
+  # Copy and paste the setwd(/path/to/this/directory) command that is executed in your console below. Paste that line of code below so you have it in case you need it again.
+
+```
+
+## Import the counts data
+
+```{r}
+countsData <- read.table(file = "2026-12-01_merged_counts.txt", header = TRUE, row.names = 1) 
+
+# to get package information on the read.table function 
+help(read.table)
+
+# check what type of data we are working with
+str(countsData)
+head(countsData)
+dim(countsData)
+class(countsData)
+
+```
+
+## Import the metadata 
+
+```{r}
+# Read in the metadata 
+metadata1 <- read.table(file = "metadata_gomezOrte.txt", header = FALSE) # import the data
+
+metadata1
+
+# Organize the metadata file by adding some column headers
+colnames(metadata1) <- c("fasta1", "fasta2", "names1", "names2", "food", "temp", "rep")
+
+metadata1
+```
+
+## Data Munging - counts data
+
+We typically end up doing a lot of data formatting, trimming, and re-naming
+
+```{r}
+# Let's give countsData some columns names. The first names will be... chr', 'start', etc...
+# The last names will be names for each sample. We can pull those names from metadata1:
+as.vector(metadata1$names2)
+
+# Re-name countsData columns headers:
+ColHead <- colnames(countsData)
+countColNum <- dim(countsData)[2]
+
+#Remove all the extra content in each sample name
+samplenames <- str_sub(ColHead[6:countColNum],42,-5)
+samplenames
+
+descriptions <- metadata1[which(metadata1$names1 %in% samplenames), 4]
+descriptions
+
+#Rename each column 
+colnames(countsData) <- c("chr", "start", "stop", "strand", "length", descriptions)
+```
+
+## More Data Munging
+
+In this section we will prepare our input data for analysis.
+In the instruction for DESeq2, it states: "We read in a count matrix, which we will name cts, and the sample information table, which we will name coldata."
+
+```{r}
+# checking our data
+head(countsData[,6:countColNum])
+dim(countsData[,6:countColNum])
+
+# Save just the subset as an object called cts:
+cts <- as.matrix(countsData[,6:countColNum])
+head(cts)
+
+
+class(metadata1)
+# Reorganize the metadata table so the names2 column are now row headers
+rownames(metadata1)<- metadata1$names2
+metadata1
+
+
+coldata <- metadata1[,c("food", "temp", "rep")]
+coldata$food <- as.factor(coldata$food)
+coldata$temp <- as.factor(coldata$temp)
+coldata$rep <- as.factor(coldata$rep)
+str(coldata)
+```
+
+## Double checking 
+
+coldata is a new metadata object where we have just selected the type of information that is critical for deseq2 to use.
+
+```{r}
+#One thing we need to explicitly check. The rownames of coldata need to exactly match the colnames of cts.
+rownames(coldata)
+colnames(cts)
+
+#DOUBLE CHECK IT: Check that the names match  --> Should be TRUE
+all(rownames(coldata) == colnames(cts))
+```
+
+# DESeq Data Set - Setting up the experiment
+
+Next we will create a `dds` object out of cts and coldata:
+This will set a base design for your experiment:
+Load all the _counts.txt files and to attach them to the metadata.
+Use a design structure that matches your biological question
+```{r}
+dds <- DESeqDataSetFromMatrix(countData = cts,
+                              colData = coldata,
+                              design = ~ food + temp)
+                              #design = ~ food + temp, food:temp)
+```
+This analyzes the dataset by food (first) and temp (second)
+
+
+Alternatively, if you have just wild-type v. mutant and that condition is called "genotype", you could do something like this:
+```{r}
+#dds <- DESeqDataSetFromMatrix(countData = cts,
+#                              colData = coldata,
+#                              design = ~ genotype)
+```
+
+# Filter for present genes
+
+Not necessary, but helps keep things fast. 
+Exclude all samples that have less than 10 reads:
+
+```{r}
+dim(dds) # should be: 46928    18 --> 46928 rows (genes) and 18 columns (samples)
+
+keep <- rowSums(counts(dds)) >= 10
+dds <- dds[keep,]
+```
+
+How many did we exclude?
+
+```{r}
+dim(dds) # now is: 17948    18
+```
+
+```{r}
+# peek at the dds structure
+str(dds)
+# we see that dds is a DESEq DataSet and it has different slots with different contents
+# you can access the slots by doing the following (note: there are different levels to the data):
+dds@elementMetadata
+dds@assays
+dds@assays@data
+```
+
+## Notes on factor levels
+
+Organize the categories into an order based on what makes sense:
+NOTE: You will need to "hack" this to determine which order makes sense for your project:
+
+```{r}
+
+dds$treatment <- factor(dds$food, levels = c("Ecoli","Bsubtilis"))
+
+dds$temp <- factor(dds$temp, levels = c("15", "20", "25"))
+```
+
+
+# Perofrm DESeq2 - This is where the magic happens
+
+PERFORM DESEQ2 analysis:
+This will transform dds into a specialized object with many more fields filled in.
+
+```{r}
+dds <- DESeq(dds)
+```
+
+## Checking output
+
+Check the output (class, str, dim, plotDispEsts) by adding the object dds inside the parentheses:
+
+```{r}
+class(dds) #DESeq2
+str(dds)
+dim(dds) #17142    18
+plotDispEsts(dds) # should see a plot of the gene dispersion estimates
+```
+
+## Normalization
+
+Here is a demonstration of the size Factor scaling that was calculated (sizeFactor):
+
+```{r}
+dds$sizeFactor
+# or
+sizeFactors(dds)
+
+# Method for estimation: either "ratio", "poscounts", or "iterate". "ratio" uses the standard median ratio method introduced in DESeq. The "size factor" is the median ratio of the sample over a "pseudosample": for each gene, the geometric mean of all samples. "poscounts" and "iterate" offer alternative estimators, which can be used even when all genes contain a sample with a zero (a problem for the default method, as the geometric mean becomes zero, and the ratio undefined). The "poscounts" estimator deals with a gene with some zeros, by calculating a modified geometric mean by taking the n-th root of the product of the non-zero counts. The "iterate" estimator iterates between estimating the dispersion with a design of ~1, and finding a size factor vector by numerically optimizing the likelihood of the ~1 model.
+```
+
+## Data Tables
+
+Access the normalized counts using counts(x, normalized = TRUE)
+Access the raw count info using counts(x, normalized = FALSE)
+Both of these datasets are good supplemental tables for papers
+
+```{r}
+head(counts(dds, normalized = TRUE))
+head(counts(dds, normalized = FALSE))
+```
+
+
+# PLOTS
+
+## Distance Matrix Plot
+
+Take r-stabilized log transformations of all the normalized count data. This will help with the problem that the data is noisy and it will help with the problem that the data is spread across a wide range of values.
+```{r}
+rld <- rlog(dds, blind=FALSE)  #Take the r-stabilized log transformed data:
+```
+
+Calculate the distances between each sample
+```{r}
+sampleDists <- dist(t(assay(rld))) # calculate distance matrices
+```
+
+```{r}
+sampleDistMatrix <- as.matrix(sampleDists) #convert from data.frame -> matrix
+rownames(sampleDistMatrix) <- colnames(rld) # Add some labels
+colnames(sampleDistMatrix) <- NULL
+colors <- colorRampPalette( rev(brewer.pal(9, "Blues")) )(255) #Pick some pretty colors
+```
+
+Draw the heatmap
+
+```{r}
+par(mfrow=c(1,1))
+p <- pheatmap(sampleDistMatrix,
+              clustering_distance_rows=sampleDists,
+              clustering_distance_cols=sampleDists,
+              col=colors) # Plot the heatmap
+```
+
+Save the Distance matrix as a .pdf file
+
+```{r}
+
+# WARNING - sometimes in .Rmd mode, you will need to select the whole code block and execute it to successfully save plots to files
+pdf("03_dist_matrix_plots.pdf", height = 6, width = 7)
+par(mfrow=c(1,1))
+p
+
+#lines of code to really truly escape out of the .pdf printer!
+dev.off() # Do you see "null device"
+dev.off() # sometimes you need a second dev.off until you see "null device"
+```
+
+
+QUESTIONS - What can we conclude about this plot? Which condition makes a bigger impact on the transcriptome? Diet or temp? 
+
+**looks like diet has a bigger effect becuase of how the samples are clustering based on diet and then within a diet group by temp.
+
+## PCA Plot
+
+The R-stabilized data can also be used in a PCA Plot
+
+```{r}
+
+# Default PCA plot
+plotPCA(rld, intgroup=c("food", "temp"))
+
+# Another way to plot the PCA plot
+pcaData <- plotPCA(rld, intgroup=c("food", "temp"), returnData=TRUE)
+percentVar <- round(100 * attr(pcaData, "percentVar"))
+ggplot(pcaData, aes(PC1, PC2, color=food, shape=temp)) +
+  geom_point(size=3) +
+  xlab(paste0("PC1: ",percentVar[1],"% variance")) +
+  ylab(paste0("PC2: ",percentVar[2],"% variance")) + 
+  coord_fixed(ratio = 1)+
+  theme(aspect.ratio = 1)
+
+
+```
+
+Save the PCA Plot
+
+```{r}
+
+# Initiate the file
+pdf("03_PCA_plots.pdf", height = 6, width = 7)
+
+#Draw plot
+par(mfrow=c(1,1)) # one plot only 
+
+# Another way to plot the PCA plot
+pcaData <- plotPCA(rld, intgroup=c("food", "temp"), returnData=TRUE)
+percentVar <- round(100 * attr(pcaData, "percentVar"))
+ggplot(pcaData, aes(PC1, PC2, color=food, shape=temp)) +
+  geom_point(size=3) +
+  xlab(paste0("PC1: ",percentVar[1],"% variance")) +
+  ylab(paste0("PC2: ",percentVar[2],"% variance")) + 
+  coord_fixed() +
+  theme(aspect.ratio = 1)
+
+dev.off()
+
+```
+
+
+# Differential Expression Analysis
+
+calculate the statistically significant differences between E.coli and B. subtilis diets
+
+Set your contrast expression: contrast=(a character vector with exactly three elements): 1) the name of a factor in the design formula, 2) the name of the numerator level for the fold change (treatment), and 3) the name of the denominator level for the fold change (reference) (simplest case)
+
+Set your lfcThreshold to a value of your choosing. This will set whether you want to exclude any genes as significant because their fold change is too low. Default is 0. That means, take all statistically significant genes. In this dataset, erin selected 0.5 because there were A LOT of significant genes and she was trying to reduce the number. You may consider being even stricter than this, 0.5 is pretty low threshold!
+
+Set your alpha value. This is your p-value cut-off for significance. The default is 0.1. 
+
+```{r}
+res_EcolVBsubt <- results(dds,
+                            lfcThreshold = 0.5,
+                            alpha = 0.1,
+                            contrast=c("food", "Bsubtilis", "Ecoli"))
+
+summary(res_EcolVBsubt)
+```
+
+NOTE - If you only had 1 condition term and you want to use the default settings, this will work...
+
+```{r}
+results_table_default <- results(dds)
+summary(results_table_default)
+```
+
+# MORE PLOTS - MA PLOTS
+
+Plot the the default MA-plot
+
+Change the labels and y-lims range to match your dataset!
+Explore how changing your lfcThreshold and alpha value change your output summary and MA Plot!
+
+```{r}
+par(mfrow=c(1,1))
+plotMA(res_EcolVBsubt, main="E.coli v. B. subtilus \nunshrunken", ylim = c(-7,7), 
+       ylab = "log fold change (ratio of normalized E.coli / B.subtilis)",
+       xlab = "means of normalized counts")
+
+
+# Note - you may need ot change ylim values to fit your points on the plot. Or, if the points are all scrunched down on the y=0 axis, you may want to change the ylim values so they take up more of the plot space.
+```
+
+Save the MA-Plot:
+
+```{r}
+
+pdf("03_MA_plot.pdf", height = 6, width = 7)
+
+plotMA(res_EcolVBsubt, main="E.coli v. B. subtilus \nunshrunken", ylim = c(-7,7), 
+       ylab = "log fold change (ratio of normalized E.coli / B.subtilis)",
+       xlab = "means of normalized counts")
+
+
+dev.off()
+
+# Note - you may need ot change ylim values to fit your points on the plot. Or, if the points are all scrunched down on the y=0 axis, you may want to change the ylim values so they take up more of the plot space.
+```
+
+
+#  Exploring and exporting results
+
+## Check a known gene
+
+Check known genes to make sure everything is working as predicted. Check out: WBGene00018393 (aka msra-1)
+
+```{r}
+plotCounts(dds, gene=which(rownames(res_EcolVBsubt) == "CELE_F43E2.5"), intgroup="treatment")
+plotCounts(dds, gene=which(rownames(res_EcolVBsubt) == "CELE_F43E2.5"), intgroup=c("treatment", "temp"))
+```
+
+# STILL MORE PLOTS
+
+## VOLCANO PLOTS
+
+Volcano plots are nice ways of displaying the fold change against the p-value.
+
+```{r}
+resultsNames(dds) 
+```
+
+
+we will use this object to draw the Volcano plot:
+
+```{r}
+res_EcolVBsubt # from line 419 above
+```
+
+SET YOUR ADJUSTED P VALUE AND log2FoldChange TO YOUR DESIRED LEVELS HERE!!!
+
+Create a cool feature for drawing outliers with a triangle
+
+```{r}
+significantLFC <- rbind(subset(res_EcolVBsubt, padj < 0.1 & log2FoldChange > 0.5), subset(res_EcolVBsubt, padj < 0.1 & log2FoldChange < -0.5)) # Identify significantly changing genes
+
+significant_points_to_plot <-res_EcolVBsubt[which(rownames(res_EcolVBsubt) %in% rownames(significantLFC)),] 
+
+# Inspect the range of values you have for the p-value and decide what scale you want to use. 
+sort(significant_points_to_plot$padj)
+
+order(significant_points_to_plot$padj)
+# We will set the top limit of the plot as 100 You'll need to find all the points that exceed that measure:
+# Note - you may want to change this number to reflect your range of values
+
+maxexp = 100
+
+minpadj = 10 ^ -maxexp
+
+minpadj
+
+maxedout <- subset(res_EcolVBsubt, padj < minpadj)
+
+dim(maxedout)
+```
+
+Draw the plot:
+
+```{r}
+#Draw plot
+par(mfrow=c(1,1)) # one plot only 
+
+# Use maxexp from above to designate the limits of the y axis
+
+# Draw the plot
+plot(res_EcolVBsubt$log2FoldChange, -log10(res_EcolVBsubt$padj),
+     main="Volcano plot", xlab="Effect size: log2(fold-change)", ylab="-log10(adjusted p-value)", pch=20, cex = 0.4, ylim = c(0, maxexp), xlim = c(-6,6), col = "#00000030")
+
+# Add points
+points(maxedout$log2FoldChange, rep(maxexp, length(maxedout$log2FoldChange)), 
+       pch=17, cex = 0.4, ylim = c(0, maxexp), col = "red")
+
+points(significant_points_to_plot$log2FoldChange, -log10(significant_points_to_plot$padj),
+       pch=20, cex = 0.4, ylim = c(0, maxexp), col = "#FF000030")
+
+# Add lines
+abline(v=0, col = "blue")
+abline(v=0.5, col = "blue", lty = "dashed")
+abline(v=-0.5, col = "blue", lty = "dashed")
+abline(h=-log10(0.1), col = "blue", lty = "dashed")
+```
+
+
+Save the VOLCANO PLOT as a .pdf
+
+```{r}
+
+# Initiate file 
+pdf("03_volcano_plot.pdf", height = 6, width = 6)
+
+#Draw plot
+par(mfrow=c(1,1)) # one plot only 
+
+# Use maxexp from above to designate the limits of the y axis
+
+# Draw the plot
+plot(res_EcolVBsubt$log2FoldChange, -log10(res_EcolVBsubt$padj),
+     main="Volcano plot", xlab="Effect size: log2(fold-change)", ylab="-log10(adjusted p-value)", pch=20, cex = 0.4, ylim = c(0, maxexp), xlim = c(-6,6), col = "#00000030")
+
+# Add points
+points(maxedout$log2FoldChange, rep(maxexp, length(maxedout$log2FoldChange)), 
+       pch=17, cex = 0.4, ylim = c(0, maxexp), col = "red")
+
+points(significant_points_to_plot$log2FoldChange, -log10(significant_points_to_plot$padj),
+       pch=20, cex = 0.4, ylim = c(0, maxexp), col = "#FF000030")
+
+# Add lines
+abline(v=0, col = "blue")
+abline(v=0.5, col = "blue", lty = "dashed")
+abline(v=-0.5, col = "blue", lty = "dashed")
+abline(h=-log10(0.1), col = "blue", lty = "dashed")
+
+dev.off() 
+#dev.off() #check to see if you need to do a second time or not, its also ok if it errors!
+```
+
+
+# Lists of Significantly Changing Genes
+
+We will use the set of significantly changing genes from our variance shrunken analysis:
+
+Remember we calculated this above as:
+
+res_EcolVBsubt <- results(dds,
+                          lfcThreshold = 0.5,
+                          alpha = 0.1,
+                          contrast=c("food", "Ecoli", "Bsubtilis"))
+
+```{r}
+res_EcolVBsubt
+
+# Check the results table:
+summary(res_EcolVBsubt)
+head(res_EcolVBsubt)
+```
+
+Select the significant subset of genes that are up-regulated in E.coli diet
+
+```{r}
+Up_in_e.coli <- subset(res_EcolVBsubt, padj < 0.1 & log2FoldChange > 0.5)
+Up_in_e.coli <- Up_in_e.coli[order(Up_in_e.coli$padj),] #order them
+
+# Check them
+head(Up_in_e.coli)
+dim(Up_in_e.coli) # how many are there?
+```
+
+
+Select the significant subset of genes that are down-regulated in E.coli diet
+
+```{r}
+Down_in_e.coli <- subset(res_EcolVBsubt, padj < 0.1 & log2FoldChange < -0.5)
+Down_in_e.coli <- Down_in_e.coli[order(Down_in_e.coli$padj),]
+
+# Check them
+head(Down_in_e.coli)
+dim(Down_in_e.coli) # how many are there?
+```
+
+Save these lists to output files
+
+```{r}
+write(rownames(Up_in_e.coli), file = "04_Genes_Up_in_E.coli.txt", sep = "\n")
+write(rownames(Down_in_e.coli), file = "04_Genes_Down_in_E.coli.txt", sep = "\n")
+
+# sometimes you need a control/background set of genes, too.
+write(rownames(res_EcolVBsubt), file = "04_all_present_genes.txt", sep = "\n") 
+```
+
+## A note on Gene Ontology
+
+With these gene sets, you can see what KEGG pathways or GO terms are associated with your different lists of gene!
+
+DAVID Bioinformatics tool is cool: https://davidbioinformatics.nih.gov/
+
+Go to DAVID: https://davidbioinformatics.nih.gov/list_new.jsp
+      Click on "Start Analysis
+      Copy and paste your WBGENEID list into the "Upload" tab and "A: Paste a list" field
+      Under "Step 2: Select Identifier" select "WORMBASE_GENE_ID"
+      Under "Step 3:" select "Gene List"
+      Submit
+      
+You will then get prompted to select a DAVID tool for the analysis of your submitted Gene List:
+- Functional Annotation Tool
+- Gene functional classification tool
+- Ortholog tool
+- GeneID conversion tool
+- Gene list report
+
+I would suggest starting with the "Functional Annotation Tool"
+
+Another good resource is **clusterProfiler** that is an R package specific for performing GO Ontology. It has a nice set of output plot formats and can nicely intgrate annotations and gene names.
+
+- [clusterProfiler](https://bioconductor.org/packages/release/bioc/html/clusterProfiler.html)
+
+# Heatmaps - Hierarchical clustering of changing genes
+
+Remember we assessed statistically significantly changing genes as...
+
+res_EcolVBsubt <- results(dds,
+                          lfcThreshold = 0.5,
+                          alpha = 0.1,
+                          contrast=c("food", "Ecoli", "Bsubtilis"))
+res_EcolVBsubt
+
+
+Next, let's see what genes differ between the temperatures...
+
+```{r}
+# Get 20 v 15 C differentially expressed genes
+res_20v15_2 <- results(dds,
+                       lfcThreshold = 0.5,
+                       alpha = 0.1,
+                       contrast=c("temp", "20", "15"))
+
+# Get 25 v 15 C differentially expressed genes
+res_25v15_2 <- results(dds,
+                       lfcThreshold = 0.5,
+                       alpha = 0.1,
+                       contrast=c("temp", "25", "15"))
+
+# Get 25 v 20 C differentially expressed genes
+res_25v20_2 <- results(dds,
+                       lfcThreshold = 0.5,
+                       alpha = 0.1,
+                       contrast=c("temp", "25", "20"))
+```
+
+
+Subset each results table for just the differentially expressed genes...
+```{r}
+sign_food <- subset(res_EcolVBsubt, padj < 0.1)
+dim(subset(res_EcolVBsubt, padj < 0.1))
+
+sign_20v15 <- subset(res_20v15_2, padj < 0.1)
+sign_25v15 <- subset(res_25v15_2, padj < 0.1)
+sign_25v20 <- subset(res_25v20_2, padj < 0.1)
+```
+
+
+Determine how many genes were captured and merge them...
+```{r}
+changing_genes <- rbind(sign_food, sign_20v15, sign_25v15, sign_25v20)
+dim(changing_genes)
+
+length(unique(rownames(changing_genes)))
+```
+
+Get all r-stabilized log values of all the data...
+```{r}
+rdl_all <- assay(rlog(dds, blind=FALSE))
+
+#Subset just the changing genes:
+changing_lrt_rdl <- subset(rdl_all, rownames(rdl_all) %in% rownames(changing_genes))
+dim(changing_lrt_rdl)
+head(changing_lrt_rdl)
+
+# Make sure it is in matrix form:
+class(changing_lrt_rdl)
+```
+
+
+Draw a heatmap
+
+```{r}
+# Scale by row, listed below as scale = "row". This is really important. It sets the mean of every row to 0 and the standard deviation of every row to 1:
+p <- pheatmap(changing_lrt_rdl, 
+              scale="row", 
+              color = colorRampPalette(c("blue", "white", "red"), space = "Lab")(100),
+              cluster_rows=TRUE, 
+              cluster_cols=TRUE, 
+              clustering_distance_rows = "euclidean", 
+              clustering_method = "complete",
+              show_rownames = FALSE)
+
+p
+
+
+help(pheatmap)
+# Tip: If euclidean doesn't look good, try "correlation" other clustering distances
+# Tip: If complete doesn't look good, try other methods
+```
+
+
+Save the clustered heatmap plot as a .pdf
+```{r}
+pdf("03_clustered_genes.pdf", width = 6, height = 8)
+p
+
+dev.off()
+#dev.off()
+```
+
+# A note on gene names
+
+There are several packages that can add in more meaningful gene names automatically:
+
+- [biomaRt](https://bioconductor.posit.co/packages/3.22/bioc/html/biomaRt.html)
+- [ensembleDB](https://bioconductor.org/packages/release/bioc/html/ensembldb.html)
+
+You can also create your own lookup tables using some bash scripting and your original .gtf file on your own!
+
+# Get versions
+```{r}
+sessionInfo()
+```
+
+
+# Please cite R in your publications when using it
+```{r}
+citation()
+```
