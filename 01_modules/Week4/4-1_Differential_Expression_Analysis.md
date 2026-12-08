@@ -80,7 +80,7 @@ explore the files you have acquired.
 
 ---- 
 
-## Tips and Tricks
+## Tips and Tricks - Hacking the code for your exam project
 
 - You may need to change your working directory. There is information on this in the DESeq2 document
 - You will need to "hack" parts of this code to work on your Exam Project. Please make sure you re-label plots axes
