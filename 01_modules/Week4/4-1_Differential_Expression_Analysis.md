@@ -108,6 +108,8 @@ Specify the contrast you want to compare. You may need to ensure that the factor
 <img width="70%" alt="icons" src="../../05_images/DESeq2_screenshot3.png">
 </p>
 
+----
+
 ## Knitr
 
 Press the **Knit** icon (yarn and needles) in the top of the script window to create an output .html file.
@@ -135,6 +137,8 @@ You can create beautiful documents with R that are self-contained reports of you
 Creating beautiful reports is part of the Reproducible research approach.
 
 - [Reproducible research guide](https://geanders.github.io/RProgrammingForResearch/reproducible-research-1.html)
+
+----
 
 
 Continue on to [DESeq2 slides](./4-2_DESeq2.pdf)
