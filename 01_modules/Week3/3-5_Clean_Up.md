@@ -132,6 +132,13 @@ For example: your password, then a comma, then the word push. No spaces. You'll 
 > [!WARNING]
 > Be aware that directory and directory/ with a trailing slash will have different behaviors in rsync. directory will move the whole directory. directory/ with the trailing slash will move only the contents of directory.
 
+**Options 3, 4, & 5**
+
+  * [Globus](https://vprservicedesk.freshservice.com/support/solutions/articles/19000108710)
+    * Contact your college IT group if you need help with set up
+  * [Filezilla](https://filezilla-project.org/) - PC, Mac, Linux versions
+  * [Cyberduck](https://cyberduck.io/) - PC, Mac, Linux versions
+
 ---
 
 ## Unzip on your local computer
