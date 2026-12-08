@@ -32,11 +32,10 @@
   * [Project Clean Up](Week3/3-5_Clean_Up.md)
   * [Bonus - RNAsqueak](https://github.com/erinosb/RNAsqueak)
   * [Bonus - old Single-end pipeline](https://github.com/erinosb/DSCI512_RNAseq_singleend)
+  * [Bonus - rsync](Week3/3-6_bonus_rsync.md)
 
 [Week4](Week4)
 
-  * Tabulation
-  * Differential Expression
-  * DESeq2
-  * Genome Browsers
-  * Project Clean Up & Archiviing
+  * [Differential Expression](Week4/4-1_Differential_Expression_Analysis.md)
+  * [DESeq2 Powerpoint](Week4/4-2_DESeq2.pdf)
+  * [Genome Browsers](Week4/4-3_Genome_Browsers.md)
