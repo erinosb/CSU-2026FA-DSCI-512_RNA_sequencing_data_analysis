@@ -53,18 +53,15 @@ For this, we will do everything on your local computer. You won't need to log in
 
 **Obtain input files**
 
-Move these files to `DSCI512_DESeq2`
-
-- Your metadata file:
-  - `metadata_gomezOrte.txt`
-- Your merged counts.txt file:
-  - `2026-<mo>-<da>_merged_counts.txt`
+- Your metadata file: `metadata_gomezOrte.txt`
+- Your merged counts.txt file: `2026-<mo>-<da>_merged_counts.txt`
+- Move these files to `DSCI512_DESeq2`
 
 > [!NOTE]
 > if you DON'T have your own counts file, you can “borrow” an old one from the data directory
 
 - Click [here](../../03_data/)
-- To download, navigate to the desired file
+- To download, navigate to the desired file (counts.txt file and metadata file)
 - Hover over the down arrow on the right. It should say **Download raw file**
 - Download the file to your `DSCI512_DESeq2` folder
 
