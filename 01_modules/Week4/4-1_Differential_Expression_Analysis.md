@@ -41,7 +41,7 @@ We will use the following slide presentation to explain DESeq2 concepts:
 
 ## DESeq2 Exercises
 
-we will use **DESeq2**, an **R package**, that we will run in **RStudio**.
+We will use **DESeq2**, an **R package**, that we will run in **RStudio**.
 
 For this, we will do everything on your local computer. You won't need to log into ALPINE.
 
@@ -60,7 +60,7 @@ Move these files to `DSCI512_DESeq2`
 - Your merged counts.txt file:
   - `2026-<mo>-<da>_merged_counts.txt`
 
-NOTE: if you DON'T have your own counts file, you can “borrow” an old one from [here]()
+NOTE: if you DON'T have your own counts file, you can “borrow” an old one from [here](../../03_data/)
 
 **Download the script**
 
@@ -82,7 +82,7 @@ explore the files you have acquired.
 
 **knitr and beautiful output**
 
-you can create beautiful documents with R that are self-contained reports of your analysis.
+You can create beautiful documents with R that are self-contained reports of your analysis.
 
 - Start a new document in Rstudio. Instead of initiating an .R document, initiate an .Rmd document (R markdown).
 - Example Rmarkdown code:
