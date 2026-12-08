@@ -80,6 +80,9 @@ explore the files you have acquired.
 
 ---- 
 
+## Tips and Tricks
+
+
 
 ## Extra stuff 
 
