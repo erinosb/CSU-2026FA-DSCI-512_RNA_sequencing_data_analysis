@@ -3,7 +3,11 @@
 
 One thing I like to do is to merge my replicates together into a single .bw file that can be uploaded to a genome browser. This removes a lot of noise and creates lovely data. 
 
-For the class, I had you download those _merge.bw files, but this bonus content will explain how you can do this on your own.
+For the class, I had you download pre-made `_merge.bw` files, but this bonus content will explain how you can do this on your own.
+
+<p align="center">
+<img width="90%" alt="igv_screenshot" src="../../05_images/IGV_screenshot.png">
+</p>
 
 ----
 
@@ -13,7 +17,6 @@ For the class, I had you download those _merge.bw files, but this bonus content 
 
 - [bigwigmerge](https://bioconda.github.io/recipes/ucsc-bigwigmerge/README.html)
 - [bedgraphtobigwig](https://bioconda.github.io/recipes/ucsc-bedgraphtobigwig/README.html)
-- A chrom sizes file. The C. elegans chroms sizes file can be found [here](https://hgdownload.soe.ucsc.edu/goldenPath/ce11/bigZips/)
 
 **The script**
 
