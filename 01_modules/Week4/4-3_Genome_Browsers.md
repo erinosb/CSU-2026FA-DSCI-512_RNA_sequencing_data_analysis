@@ -1,3 +1,27 @@
+<p align="center">
+<img width="90%" alt="icons" src="../../05_images/headers_plots.png">
+</p>
+
+# Thursday, December 10, 2026
+
+  * Come to Study Session - Friday 9am - 10am, AZ E210
+  * If you need to make up any quizzes, come to Study Session or e-mail or Teams Chat me to coordinate
+  * Final Exam Project is due Tuesday December 15, 2026 - midnight
+  * Please have your _counts.txt file complete by Sunday December 13 evening at the latest
+  * Maintenance for ALPINE will start Monday December 14 - Tuesday December 15
+
+## Learning objectives for today
+
+  * Please see the prior DESeq2 learning objectives 
+  *Know how to read and interpret these plots: 
+    * [Distance matrix plot](https://en.wikipedia.org/wiki/Distance_matrix)
+    * [PCA Plot](https://en.wikipedia.org/wiki/Principal_component_analysis)
+    * [MA-plot](https://en.wikipedia.org/wiki/MA_plot)
+    * [Volcano plot](https://en.wikipedia.org/wiki/Volcano_plot_(statistics))
+    * [Heatmaps and hierarchical clustering](http://www.opiniomics.org/you-probably-dont-understand-heatmaps/)
+
+
+
 # Genome Browsers
 
 Genome browsers are software that allow you to display RNA-seq or other genomics data. There are many genome browsers available to you to use.
