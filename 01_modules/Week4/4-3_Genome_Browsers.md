@@ -98,12 +98,20 @@ There are many genome browsers available:
 <img width="50%" alt="igv load" src="../../05_images/IGV_1.png">
 </p>
 
-**Upload your tracks** 
+**Upload your annotation track** 
 
 - To add new tracks, go to **Tracks** and **Local File**...
-  - Select all your _merged.bw files
-   - Note - I have pre-normalized all these files and merged them together
   - Select the .gtf file
+
+**Customize the look and feel**
+
+1. Demonstrate clicking on a given chromosome 
+2. Demonstrate searching for a given gene
+3. Demonstrate "collapsing" the annotation using **Gear/Settings** --> **Collapse**
+
+<p align="center">
+<img width="70%" alt="igv load" src="../../05_images/igv_areas.png">
+</p>
 
 **Customize the look and feel** 
 
