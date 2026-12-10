@@ -95,7 +95,7 @@ There are many genome browsers available:
 - Select **Local file**, navigate to your IGV-demo directory, select the genome sequence file `GCF_000002985.6_WBcel235_genomic.fna`
 
 <p align="center">
-<img width="40%" alt="igv load" src="../../05_images/IGV_1.png">
+<img width="30%" alt="igv load" src="../../05_images/IGV_1.png">
 </p>
 
 **Upload your annotation track** 
@@ -148,10 +148,6 @@ There are many genome browsers available:
 - Drag and drop this tab to move the track up or down.
 - Arrange your tracks how you prefer
 
-<p align="center">
-<img width="700" alt="igv screenshot 3" src="https://github.com/jesshill/CSU-2025FA-DSCI-512-001_RNA-Sequencing_Data_Analysis/blob/main/Images/IGV-screenshot3.png">
-</p>
-
 **Navigate the browser**
 
 - Check out cool genes
@@ -161,7 +157,7 @@ There are many genome browsers available:
 - Scootch the browser using drag and drop behavior
 
 <p align="center">
-<img width="700" alt="igv screenshot 4" src="https://github.com/jesshill/CSU-2025FA-DSCI-512-001_RNA-Sequencing_Data_Analysis/blob/main/Images/IGV-screenshot4.png">
+<img width="50%" alt="igv screenshot 4" src="../../05_images/igv_asp6.png">
 </p>
 
 **Try downloading an image file:**
