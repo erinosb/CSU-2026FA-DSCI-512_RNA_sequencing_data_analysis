@@ -95,7 +95,7 @@ There are many genome browsers available:
 - Select **Local file**, navigate to your IGV-demo directory, select the genome sequence file `GCF_000002985.6_WBcel235_genomic.fna`
 
 <p align="center">
-<img width="50%" alt="igv load" src="../../05_images/IGV_1.png">
+<img width="40%" alt="igv load" src="../../05_images/IGV_1.png">
 </p>
 
 **Upload your annotation track** 
@@ -112,6 +112,11 @@ There are many genome browsers available:
 <p align="center">
 <img width="70%" alt="igv load" src="../../05_images/igv_areas.png">
 </p>
+
+**Upload the .bw sample tracks**
+
+- To add new tracks, go to **Tracks** and **Local File**...
+  - Select all your _merged.bw files
 
 **Customize the look and feel** 
 
@@ -164,61 +169,22 @@ There are many genome browsers available:
 - Click on **Save Image**
 - Save a picture (.png) or vector (.svg) file.
 
-## Bonus Take-Home Content 
+----
 
-### Visualizing data using UCSC Genome Browser
+# Additional Resources
 
-Info can be found here: [UCSC Genome Browser User's Guide](https://genome.ucsc.edu/goldenpath/help/hgTracksHelp.html)
+## Loading .bam files
 
-### Visualizing data using IGV
+You can also load .bam files to the genome browser and this can also be interesting.
 
-IGV (Integrated Genome Viewer) is a stand-alone, downloadable program you can use to browse your RNA-seq generated genomics files.
+**Upload the .bw sample tracks**
 
-[https://igv.org/doc/desktop/](https://igv.org/doc/desktop/)
+- To add new tracks, go to **Tracks** and **Local File**...
+  - Select **file_sort.bam** and its matched **file_sort.bam.bai** 
 
-#### Prepping .bw files for upload 
+> [!WARNING]
+> .bam files can't easily be scaled so avoid using their heights for expression comparison. Instead, you can use these file types to investigate exon-exon junctions, sequence direction, and mutations.
 
-As part of the `RNAseq_analyzer.sh` pipeline, there are steps to convert .sam files to sorted .bam files and to generate .bam index files.
-
-- **file.sam –> file.bam** This compresses the .sam file into a binary file
-- **file.bam –> file_sort.bam** This sorts the .bam file by chromosome location
-- **file_sort.bam.bai** This makes a simple indexing reference file for the sorted .bam file
-- **file.bam –> file.bw** This creates a bigwig file
-
-These files can be downloaded from your location on ALPINE (direct download, rsync, or cyberduck). They can then be opened with IGV.
-
-### IGV Exercise
-
-- From the drop-down menu, select `C. elegans (ce11)`
-- Download `EG01_sort.bam` and `EGO01_sort.bam.bai`. You can do this by navigating to these files in the file structure, **right-clicking** on them, and selecting **Download**.
-- In IGV: From **File**, select **Load from File**
-- Within elect your **EGO01_sort.bam** file, making sure that the file **EGO01_sort.bam.bai** is located in the same directory.
-- Repeat the process for one or two other samples.
-
-**A cautionary note about .bam files and scaling**
-
-You can not compare the heights of any genome browser plots until you have normalized their heights. This is because the height of each plot is proportional to the number of fragments that were sequenced overall. Until you normalize, .bam files from samples that were sequenced to 50 million reads will look twice as tall as those sequenced to 25 million reads.
-
-**To normalize the samples:**
-
-- Go to **View**
-- Go to **Preferences**
-- Go to **Tracks**
-- Go to **Normalize Coverage Data**
-- Click on **Normalize Coverage Data**
-- Navigate to the **SAVE** box that is typically not visible at the bottom of the window.
-- Click **SAVE**
-
-**To remove autoscaling**
-
-- Right click on the header for the track called **sample01_sort.bam Coverage**
-- Unclick **autoscale**
-- Click on **Set Data Range...**
-- Select the desired height
-
-**Exercise**
-
-- Play around with the browser.
-- Check out cool genes: gst-7, nex-1,
-- Read about interesting genes you find.
-
+<p align="center">
+<img width="70%" alt="igv bam" src="../../05_images/IGV_bam.png">
+</p>
