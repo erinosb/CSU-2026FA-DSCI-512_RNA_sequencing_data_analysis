@@ -83,7 +83,7 @@ There are many genome browsers available:
 **Obtain the data** 
 
 - Download this compressed directory of merged bigwig files, our original genome sequence, and the .gtf file we used:
-  -[IGV demo](https://www.dropbox.com/scl/fi/jcesc62iegs5pypyd1b4z/igv_demo.tgz?rlkey=o2m59f9m98i1h2e15ore4pg0z&st=1jp7rc96&dl=0)
+- [IGV demo](https://www.dropbox.com/scl/fi/jcesc62iegs5pypyd1b4z/igv_demo.tgz?rlkey=o2m59f9m98i1h2e15ore4pg0z&st=1jp7rc96&dl=0)
   - Click on the link
   - Download with the down area
   - Skip sign up and go to download only
