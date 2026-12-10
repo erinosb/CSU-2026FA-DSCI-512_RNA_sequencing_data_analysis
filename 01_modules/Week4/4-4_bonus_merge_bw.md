@@ -6,7 +6,7 @@ One thing I like to do is to merge my replicates together into a single .bw file
 For the class, I had you download pre-made `_merge.bw` files, but this bonus content will explain how you can do this on your own.
 
 <p align="center">
-<img width="90%" alt="igv_screenshot" src="../../05_images/IGV_screenshot.png">
+<img width="70%" alt="igv_screenshot" src="../../05_images/IGV_screenshot.png">
 </p>
 
 ----
