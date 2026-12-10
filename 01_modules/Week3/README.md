@@ -10,3 +10,4 @@
 
   * [Bonus - RNAsqueak](https://github.com/erinosb/RNAsqueak)
   * [Bonus - old Single-end pipeline](https://github.com/erinosb/DSCI512_RNAseq_singleend)
+  * [Bonus - rsync](./3-6_bonus_rsync.md)
