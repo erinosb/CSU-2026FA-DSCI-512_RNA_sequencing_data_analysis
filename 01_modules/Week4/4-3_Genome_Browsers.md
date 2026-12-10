@@ -11,6 +11,13 @@
   * Please have your _counts.txt file complete by Sunday December 13 evening at the latest
   * Maintenance for ALPINE will start Monday December 14 - Tuesday December 15
 
+
+> [!IMPORTANT]
+> Complete your ALPINE work before the shut down on Monday
+
+> [!NOTE]
+> What if nothing works? Please get in touch with me if you are struggling with your RNA-seq data processing on ALPINE. You can often still do Questions 1, 2, and 5. To complete Questions 3 & 4, contact me and I will send you a new `counts.txt` file to use. 
+
 ## Learning objectives for today
 
   * Please see the prior DESeq2 learning objectives 
