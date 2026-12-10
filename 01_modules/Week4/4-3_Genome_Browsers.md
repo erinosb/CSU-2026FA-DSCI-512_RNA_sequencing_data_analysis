@@ -48,11 +48,11 @@ There are many genome browsers available:
 
 **IGV - Integrative Genomics Viewer**. 
 
-    * [IGV Web format](https://igv.org/app/)
-    * [IGV Desktop Application](https://igv.org/)
-    * Supported by NIH and NCI and other Cancer Initiatives
-    * Free to use
-    * Please cite
+- [IGV Web format](https://igv.org/app/)
+- [IGV Desktop Application](https://igv.org/)
+- Supported by NIH and NCI and other Cancer Initiatives
+- Free to use
+- Please cite
 
 **UCSC Genome browser**
 
