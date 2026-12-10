@@ -129,7 +129,7 @@ There are many genome browsers available:
 - Unselect **Select Tracks**
 
 <p align="center">
-<img width="700" alt="igv screenshot 2" src="https://github.com/jesshill/CSU-2025FA-DSCI-512-001_RNA-Sequencing_Data_Analysis/blob/main/Images/IGV-screenshot2.png">
+<img width="70%" alt="igv bam" src="../../05_images/igv_tracks.png">
 </p>
 
 **Change the colors**
