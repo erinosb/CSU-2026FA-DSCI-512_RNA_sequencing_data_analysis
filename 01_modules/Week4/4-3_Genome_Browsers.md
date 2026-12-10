@@ -2,7 +2,6 @@
 <img width="90%" alt="icons" src="../../05_images/headers_dna.png">
 </p>
 
-:eyes: :hammer_and_wrench: :dog:
 
 # Thursday, December 10, 2026
 
