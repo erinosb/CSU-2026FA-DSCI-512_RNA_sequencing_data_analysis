@@ -35,7 +35,7 @@ Please see the [Computer Requirements](04_resources/Computer_requirements.md)
 | Bonus Content | [Week3](01_modules/Week3)| RNAsqueak </br> Single-end pipeline </br> rsync | | |
 | Dec 8 | [Week4](01_modules/Week4) | Project Clean Up (cont) </br> Differential expression </br> DESeq2  | [Reading3 due](02_assignments/Reading3.md) | [Homework4 due](02_assignments/Homework4.md) </br> [Homework5 due](02_assignments/Homework5.md)|
 | Dec 10  | [Week4](01_modules/Week4)  | DESeq2 (cont) </br> Genome Browsers | | |
-| Bonus Content | [Week4](01_modules/Week4)  | | | |
+| Bonus Content | [Week4](01_modules/Week4)  | Merge BigWigs | | |
 | Dec 15 |  | | | [Final Exam Project](02_assignments/Final_Exam_Project.md) </br>due at midnight |
 
 

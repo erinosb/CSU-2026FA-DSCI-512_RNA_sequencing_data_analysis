@@ -39,3 +39,4 @@
   * [Differential Expression](Week4/4-1_Differential_Expression_Analysis.md)
   * [DESeq2 Powerpoint](Week4/4-2_DESeq2.pdf)
   * [Genome Browsers](Week4/4-3_Genome_Browsers.md)
+  * [Bonus - Merge BigWigs](Week4/4-4_bonus_merge_bw.md)

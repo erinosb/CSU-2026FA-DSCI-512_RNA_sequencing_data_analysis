@@ -6,3 +6,4 @@
 
 ## Bonus Material
 
+  * [Bonus - Merge Bigwig Files](./4-4_bonus_merge_bw.md)
