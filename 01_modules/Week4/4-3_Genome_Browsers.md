@@ -27,47 +27,72 @@
     * [MA-plot](https://en.wikipedia.org/wiki/MA_plot)
     * [Volcano plot](https://en.wikipedia.org/wiki/Volcano_plot_(statistics))
     * [Heatmaps and hierarchical clustering](http://www.opiniomics.org/you-probably-dont-understand-heatmaps/)
+ * Learning objectives for IGV - there is no expectation to learn this. It is all additional content
 
-
+----
 
 # Genome Browsers
 
-Genome browsers are software that allow you to display RNA-seq or other genomics data. There are many genome browsers available to you to use.
+Genome browsers are software that allow you to display RNA-seq or other genomics data on a scroll-able, sortable app or web browser.
 
-A commonly used one is **UCSC Genome browser**, a website. Sadly, UCSC Genome browser doesn't have all genomes available. Using UCSC Genome browser requires a **public-facing, HTTP-viewable file space**. There are a few options for this, which include:
-- [Galaxy](https://usegalaxy.org/): Maximum size limit is 50 GB (uncompressed). 250 GB of storage is available per Galaxy account. 
-- [CyVerse Discovery Environment](https://de.cyverse.org/): 5 GB of space for free, but can be relatively slow to display. Offers a paid subscription service to expand space.
-- [Github](https://github.com/): files limited to 100MB, but very fast.
-- [Figshare](https://figshare.com/): not limited and fast, but every file needs to be uploaded individually and cannot be changed. Optimal for very stable links, e.g. in publications.
-- [DropBox](https://www.dropbox.com/): 2 GB free on their BasicFree plan. Many other paid dropbox plans are available with much more space.
+<p align="center">
+<img width="70%" alt="igv_screenshot" src="../../05_images/IGV_screenshot.png">
+</p>
 
-If you or your lab is interested in setting up something specific for your lab, you should contact your IT folks (i.e., CNS-IT for the College of Natural Sciences).
+*Data from the entire genome is accessible*
 
-Another option is **IGV - Integrative Genomics Viewer**. IGV comes in a web app form and a downloadable form. The downloadable form has more customization options. We will walk through the web app form of IGV to give you a sense of how to use the software.
+> [!TIP]
+> Best Practice. Get in the habit of looking at key genes individually on the genome browser. This will give you an intuitive feel for your results. 
 
-[IGV](https://igv.org/)
+There are many genome browsers available:
 
-## Visualizing data using the IGV Web App
+**IGV - Integrative Genomics Viewer**. 
 
-### Prepping .bw files for upload
+    * [IGV Web format](https://igv.org/app/)
+    * [IGV Desktop Application](https://igv.org/)
+    * Supported by NIH and NCI and other Cancer Initiatives
+    * Free to use
+    * Please cite
 
-- Merge the .bw files togehter using the instructions and script provided [here](https://github.com/jesshill/CSU-2025FA-DSCI-512-001_RNA-Sequencing_Data_Analysis/blob/main/Data/merge_bw_script.md)
-  - You will have to install 2 more tools for this script to run! 
-- Now download your replicate merged .bw files.
-- Place the merged files in an http-viewable location (i.e., [Galaxy server](https://usegalaxy.org/))
+**UCSC Genome browser**
 
-### Exercise 
+  * [UCSC Genome Browser](https://genome.ucsc.edu/)
+  * Website at University of California, Santa Cruz
+  * Nice, slick, well supported
+  * Not all genomes available
+  * Requires you place your files on your own public-facing, http site. You will need IT help to start this
+
+**Golden Helix**
+
+  * [Golden Helix](https://www.goldenhelix.com/platform/genomebrowse)
+  * Relatively new. Free and paid versions
+
+**Galaxy** and **CLC Genomics Workbench** also have browsers available as part of these for-purchase software packages.
+
+----
+
+# Visualizing data using the IGV Web App
+
+## Prepping .bw files for upload
+
+- Merge the .bw files together to combine replicates into a single file. [Merge bw instructions](./4-4_bonus_merge_bw.md)
+- For today, I will provide these files for you.
+
+## Exercise 
 
 **Obtain the data** 
 
-- Download this compressed directory of merged bigwig files and our original .gtf file: 
-- Uncompress by double-clicking.
+- Download this compressed directory of merged bigwig files, our original genome sequence, and the .gtf file we used:
+  -[IGV demo](https://www.dropbox.com/scl/fi/jcesc62iegs5pypyd1b4z/igv_demo.tgz?rlkey=o2m59f9m98i1h2e15ore4pg0z&st=1jp7rc96&dl=0)
+  - Click on the link
+  - Download with the down area
+  - Skip sign up and go to download only
 
 **Go to IVG-Web** 
 
 - Navigate to [IGV App](https://igv.org/app/)
 - The human genome is loaded by default. To switch to *C. elegans*, let's go to the **Genome** menu tab.
-- Typically, would recommend selecting **Local file** and having you upload the exact fasta file and .gtf file that you used for your RNA-seq analysis. In the interest of time and because we downloaded everything from UCSC, we can do select **UCSC GenArk**...
+- Select **Local file**, navigate to your IGV-demo directory, select the genome sequence file `GCF_000002985.6_WBcel235_genomic.fna`
 
 <p align="center">
 <img width="700" alt="igv screenshot" src="https://github.com/jesshill/CSU-2025FA-DSCI-512-001_RNA-Sequencing_Data_Analysis/blob/main/Images/IGV-screenshot.png">
