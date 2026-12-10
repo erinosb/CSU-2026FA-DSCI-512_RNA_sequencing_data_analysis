@@ -102,12 +102,13 @@ There are many genome browsers available:
 
 - To add new tracks, go to **Tracks** and **Local File**...
   - Select all your _merged.bw files
+   - Note - I have pre-normalized all these files and merged them together
   - Select the .gtf file
 
 **Customize the look and feel** 
 
 - **Group Autoscale**
-- The most important thing is to link your tracks so they scale their y-axes together. This allows you to compare their heights. If you don't do this, the default is to set the “tallest” point in the field of view to the max height.
+- The most important thing is to link your tracks so they scale their y-axes together. This allows you to compare their heights. If you don't do this, the default is to set the “tallest” point in each track of the given field of view to the max height.
 - Click on **Select Tracks**. It's a button on the top right.
 - Click on all square boxes to the left of each .bw track
 - Click on the gear icon (settings icon) to the right of ANY one of the .bw tracks.

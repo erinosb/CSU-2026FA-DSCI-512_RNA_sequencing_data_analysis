@@ -27,6 +27,7 @@ For the class, I had you download pre-made `_merge.bw` files, but this bonus con
   - **.sizes file.** a file with the chromosomes listed and their sizes
     - Copy and paste from below or generate your own from info on NCBI Genomes
   - **.bw files.** You generated these in your output
+   - Note - the .bw files generated from **RNASqueak** are normalized by default because I ran their generation with the option `--normalizeUsing CPM `. Please make sure you normalize your .bw files prior to merging.
 
 **Output**
 
