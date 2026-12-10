@@ -3,7 +3,13 @@
 
 One thing I like to do is to merge my replicates together into a single .bw file that can be uploaded to a genome browser. This removes a lot of noise and creates lovely data. 
 
-**This script uses - software**
+For the class, I had you download those _merge.bw files, but this bonus content will explain how you can do this on your own.
+
+----
+
+## What you'll need
+
+**Software**
 
 - [bigwigmerge](https://bioconda.github.io/recipes/ucsc-bigwigmerge/README.html)
 - [bedgraphtobigwig](https://bioconda.github.io/recipes/ucsc-bedgraphtobigwig/README.html)
