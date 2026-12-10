@@ -85,7 +85,7 @@ There are many genome browsers available:
 - Download this compressed directory of merged bigwig files, our original genome sequence, and the .gtf file we used:
 - [IGV demo](https://www.dropbox.com/scl/fi/jcesc62iegs5pypyd1b4z/igv_demo.tgz?rlkey=o2m59f9m98i1h2e15ore4pg0z&st=1jp7rc96&dl=0)
   - Click on the link
-  - Download with the down area
+  - Download with the down arrow
   - Skip sign up and go to download only
 
 **Go to IVG-Web** 
@@ -106,7 +106,7 @@ There are many genome browsers available:
 **Customize the look and feel**
 
 1. Demonstrate clicking on a given chromosome 
-2. Demonstrate searching for a given gene
+2. Demonstrate searching for a given gene (cpr-4, clec-47, zip-10, swt-6, asp-6)
 3. Demonstrate "collapsing" the annotation using **Gear/Settings** --> **Collapse**
 
 <p align="center">
@@ -184,3 +184,5 @@ You can also load .bam files to the genome browser and this can also be interest
 <p align="center">
 <img width="70%" alt="igv bam" src="../../05_images/IGV_bam.png">
 </p>
+
+Return to [Week4](../Week4/)
