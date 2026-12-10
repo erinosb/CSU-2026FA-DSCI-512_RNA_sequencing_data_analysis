@@ -95,17 +95,14 @@ There are many genome browsers available:
 - Select **Local file**, navigate to your IGV-demo directory, select the genome sequence file `GCF_000002985.6_WBcel235_genomic.fna`
 
 <p align="center">
-<img width="700" alt="igv screenshot" src="https://github.com/jesshill/CSU-2025FA-DSCI-512-001_RNA-Sequencing_Data_Analysis/blob/main/Images/IGV-screenshot.png">
+<img width="50%" alt="igv load" src="../../05_images/IGV_1.png">
 </p>
-
-- Search for “elegans” and pick the one for “roundworm”.
 
 **Upload your tracks** 
 
 - To add new tracks, go to **Tracks** and **Local File**...
-  - Select ALL your files:
-    - all the _merged.bw files
-    - the .gtf file
+  - Select all your _merged.bw files
+  - Select the .gtf file
 
 **Customize the look and feel** 
 
