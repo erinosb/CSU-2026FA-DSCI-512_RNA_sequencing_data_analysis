@@ -1,7 +1,7 @@
 
 # Bonus Content - Merging BigWig files
 
-Merged multiple bigwig (.bw) files together for upload to UCSC Genome browser using the following script.
+One thing I like to do is to merge my replicates together into a single .bw file that can be uploaded to a genome browser. This removes a lot of noise and creates lovely data. 
 
 **This script uses - software**
 
@@ -21,7 +21,7 @@ Merged multiple bigwig (.bw) files together for upload to UCSC Genome browser us
 
 **Output**
 
-  - **_merged.bw.** A single combined .bw file for each condition combination that is normalized for read depth
+  - **_merged.bw.** A single combined .bw file for each condition combination
 
 -----
 
@@ -91,6 +91,7 @@ Here is the script called `merge_bws.sh`. You can run it locally with bash or co
  
 # Use bigwigMerge
 # Usage: bigWigMerge in1.bw in2.bw .. inN.bw out.bedGraph
+# This just adds up each .bw file together. 
  
 bigWigMerge EG01_sort.bw EG02_sort.bw EG03_sort.bw Ecoli_15.bedGraph
 bigWigMerge EG04_sort.bw EG05_sort.bw EG06_sort.bw Ecoli_20.bedGraph
@@ -103,6 +104,7 @@ bigWigMerge EG16_sort.bw EG17_sort.bw EG18_sort.bw Bsubtilis_25.bedGraph
  
 # Use bedgraphtobigwig
 # Usage: bedGraphToBigWig in.bedGraph chrom.sizes out.bw
+# Because bigWigMerge outputs its added big files into a file called a bedGraph, you need to convert it back to a bigWig file again:
  
 bedGraphToBigWig Ecoli_15.bedGraph celegans_chrom.sizes Ecoli_15_merged.bw
 bedGraphToBigWig Ecoli_20.bedGraph celegans_chrom.sizes Ecoli_20_merged.bw
@@ -142,4 +144,10 @@ Bsubtilis_25_merged.bw
 ## Use it
 
 You can now take your six `_merged.bw` files that have your replicates merged together by diet and temperature and upload them either to IGV or UCSC genome browser. 
+
+## Improve on it
+
+How could you automate this script to take your metadata file as input and merge samples based on your condition columns?
+
+Return to [Week4](../Week4/)
 
